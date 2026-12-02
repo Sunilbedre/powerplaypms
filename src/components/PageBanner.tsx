@@ -59,7 +59,7 @@ export function PageBanner({
 
         {eyebrow && <div className="eyebrow eyebrow-light">{eyebrow}</div>}
 
-        <h1 className="h1-inner" style={{ maxWidth: "820px", whiteSpace: "pre-line" }}>
+        <h1 className="h1-inner" style={{ whiteSpace: "pre-line" }}>
           {title}
         </h1>
 
@@ -68,8 +68,8 @@ export function PageBanner({
             className="lead-p"
             style={{
               color: "var(--color-on-dark-muted)",
-              marginTop: "16px",
-              maxWidth: "700px",
+              marginTop: "12px",
+              maxWidth: "540px",
             }}
           >
             {subtitle}
