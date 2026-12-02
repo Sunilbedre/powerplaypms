@@ -1,0 +1,21 @@
+{
+  "name": "POWERPLAY Property and Facility Solutions",
+  "short_name": "POWERPLAY",
+  "description": "Integrated property management, facility management, painting, protective coatings and décor solutions in Bengaluru.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#032039",
+  "theme_color": "#052747",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

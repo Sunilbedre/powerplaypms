@@ -1,0 +1,349 @@
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 670px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--color-deep-navy);
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.heroDesktopImg {
+  object-fit: cover;
+  object-position: right center;
+}
+
+.heroMobileImg {
+  display: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(3, 32, 57, 0.94) 0%,
+    rgba(5, 39, 71, 0.86) 44%,
+    rgba(5, 39, 71, 0.42) 74%,
+    rgba(3, 32, 57, 0.16) 100%
+  );
+  z-index: 1;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.heroDesc {
+  color: #e2ecf2;
+  margin-top: 20px;
+  margin-bottom: 30px;
+  max-width: 620px;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.heroSupportLine {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #cfe0ea;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  display: inline-block;
+}
+
+/* Commitment Strip */
+.commitmentStrip {
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.commitmentItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 8px 4px;
+}
+
+.commitmentIconBox {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-light-teal);
+  border: 1px solid rgba(0, 139, 152, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-navy);
+}
+
+/* About Section */
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.aboutImageWrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+  aspect-ratio: 800 / 650;
+}
+
+.expBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--color-light-teal);
+  border-left: 4px solid var(--color-orange);
+  padding: 16px 22px;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 24px 0 28px;
+}
+
+.expNum {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--color-navy);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.expLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-dark-text);
+  line-height: 1.4;
+}
+
+/* Division Cards */
+.divisionCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.divisionImage {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+
+.divisionBody {
+  padding: var(--card-p);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.divisionTag {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-teal);
+  margin-bottom: 8px;
+}
+
+.divisionList {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.divisionListItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-dark-text);
+}
+
+/* Service & Industry Cards (Equal Height + Aligned CTAs) */
+.equalCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cardImg32 {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+
+.equalCardBody {
+  padding: 26px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.equalCardFooter {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.exploreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-teal);
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.exploreLink:hover {
+  color: var(--color-navy);
+  gap: 10px;
+}
+
+/* Why POWERPLAY feature blocks */
+.whyBlock {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.whyBlock:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(0, 139, 152, 0.7);
+}
+
+.whyIconWrap {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 139, 152, 0.22);
+  color: var(--color-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+/* 6-step Operating Methodology */
+.methodGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+  position: relative;
+}
+
+.methodStep {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-teal);
+  border-radius: var(--radius-md);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+}
+
+.methodStepNum {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-orange);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+/* Leadership Section */
+.leadershipGrid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (max-width: 1120px) {
+  .methodGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .aboutGrid,
+  .leadershipGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .hero {
+    min-height: 580px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 540px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .heroDesktopImg {
+    display: none;
+  }
+  .heroMobileImg {
+    display: block;
+  }
+  .heroOverlay {
+    background: linear-gradient(
+      180deg,
+      rgba(3, 32, 57, 0.88) 0%,
+      rgba(5, 39, 71, 0.86) 65%,
+      rgba(3, 32, 57, 0.94) 100%
+    );
+  }
+  .divisionList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .methodGrid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 20px;
+    border-left: 2px solid var(--color-teal);
+    gap: 16px;
+  }
+  .methodStep {
+    position: relative;
+  }
+  .methodStep::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 24px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-orange);
+    border: 2px solid var(--color-white);
+  }
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 62" width="320" height="62" role="img" aria-label="POWERPLAY Property and Facility Solutions">
+  <g fill="none" stroke-width="2.2" stroke-linejoin="miter">
+    <rect x="4" y="29" width="12" height="27" stroke="#FFFFFF"/>
+    <line x1="6.5" y1="38" x2="13.5" y2="38" stroke="#FFFFFF" stroke-width="1.5"/>
+    <line x1="6.5" y1="47" x2="13.5" y2="47" stroke="#FFFFFF" stroke-width="1.5"/>
+
+    <rect x="20" y="18" width="12" height="38" stroke="#008B98"/>
+    <line x1="22.5" y1="26" x2="29.5" y2="26" stroke="#008B98" stroke-width="1.5"/>
+    <line x1="22.5" y1="34" x2="29.5" y2="34" stroke="#008B98" stroke-width="1.5"/>
+    <line x1="22.5" y1="42" x2="29.5" y2="42" stroke="#008B98" stroke-width="1.5"/>
+    <line x1="22.5" y1="49" x2="29.5" y2="49" stroke="#008B98" stroke-width="1.5"/>
+
+    <rect x="36" y="6" width="12" height="50" stroke="#FF9618"/>
+    <line x1="38.5" y1="13" x2="45.5" y2="13" stroke="#FF9618" stroke-width="1.5"/>
+    <line x1="38.5" y1="20" x2="45.5" y2="20" stroke="#FF9618" stroke-width="1.5"/>
+    <line x1="38.5" y1="27" x2="45.5" y2="27" stroke="#FF9618" stroke-width="1.5"/>
+    <line x1="38.5" y1="34" x2="45.5" y2="34" stroke="#FF9618" stroke-width="1.5"/>
+    <line x1="38.5" y1="41" x2="45.5" y2="41" stroke="#FF9618" stroke-width="1.5"/>
+    <line x1="38.5" y1="48" x2="45.5" y2="48" stroke="#FF9618" stroke-width="1.5"/>
+
+    <line x1="2" y1="58" x2="50" y2="58" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+  <text x="62" y="31" font-family="Manrope, Segoe UI, Arial, sans-serif" font-weight="800" font-size="25" letter-spacing="0.04em" fill="#FFFFFF">POWERPLAY</text>
+  <text x="63" y="47" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="600" font-size="10.2" letter-spacing="0.08em" fill="#EAF5F6">PROPERTY &amp; FACILITY SOLUTIONS</text>
+  <text x="63" y="58" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="500" font-size="8.6" letter-spacing="0.06em" fill="#FF9618">IN CHARGE. ENHANCING VALUE.</text>
+</svg>
