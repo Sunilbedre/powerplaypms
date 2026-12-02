@@ -297,17 +297,17 @@ export function Header({ settings }: Props) {
           <nav aria-label="Mobile Navigation">
             <ul className={styles.mobileNavList}>
               <li>
-                <Link href="/" className={styles.mobileNavLink}>
+                <Link href="/" className={styles.mobileNavLink} prefetch onClick={() => setMobileOpen(false)}>
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about-us" className={styles.mobileNavLink}>
+                <Link href="/about-us" className={styles.mobileNavLink} prefetch onClick={() => setMobileOpen(false)}>
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/leadership" className={styles.mobileNavLink}>
+                <Link href="/leadership" className={styles.mobileNavLink} prefetch onClick={() => setMobileOpen(false)}>
                   Leadership
                 </Link>
               </li>
@@ -331,13 +331,25 @@ export function Header({ settings }: Props) {
                   <div className={styles.mobileSubGroup}>
                     <div className={styles.mobileSubHeading}>Division 01 — Facility Solutions</div>
                     {IFM_LINKS.map((item) => (
-                      <Link key={item.href} href={item.href} className={styles.mobileSubLink}>
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={styles.mobileSubLink}
+                        prefetch
+                        onClick={() => setMobileOpen(false)}
+                      >
                         {item.title}
                       </Link>
                     ))}
                     <div className={styles.mobileSubHeading}>Division 02 — Painting &amp; Coatings</div>
                     {PAINTING_LINKS.map((item) => (
-                      <Link key={item.href} href={item.href} className={styles.mobileSubLink}>
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={styles.mobileSubLink}
+                        prefetch
+                        onClick={() => setMobileOpen(false)}
+                      >
                         {item.title}
                       </Link>
                     ))}
@@ -345,17 +357,17 @@ export function Header({ settings }: Props) {
                 )}
               </li>
               <li>
-                <Link href="/industries" className={styles.mobileNavLink}>
+                <Link href="/industries" className={styles.mobileNavLink} prefetch onClick={() => setMobileOpen(false)}>
                   Industries We Serve
                 </Link>
               </li>
               <li>
-                <Link href="/why-powerplay" className={styles.mobileNavLink}>
+                <Link href="/why-powerplay" className={styles.mobileNavLink} prefetch onClick={() => setMobileOpen(false)}>
                   Why POWERPLAY
                 </Link>
               </li>
               <li>
-                <Link href="/contact-us" className={styles.mobileNavLink}>
+                <Link href="/contact-us" className={styles.mobileNavLink} prefetch onClick={() => setMobileOpen(false)}>
                   Contact Us
                 </Link>
               </li>

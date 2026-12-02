@@ -678,6 +678,52 @@ h6 {
   font-weight: 600;
 }
 
+.route-loading {
+  min-height: 180px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px var(--container-px) 80px;
+}
+
+.route-loading__inner {
+  width: min(320px, 100%);
+  text-align: center;
+}
+
+.route-loading__bar {
+  display: block;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-teal), var(--color-orange), var(--color-teal));
+  background-size: 200% 100%;
+  animation: routeLoadingBar 1.1s ease-in-out infinite;
+  margin-bottom: 14px;
+}
+
+.route-loading__text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-secondary-text);
+}
+
+@keyframes routeLoadingBar {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-loading__bar {
+    animation: none;
+    background: var(--color-teal);
+  }
+}
+
 .cta-band-heading {
   font-size: 38px;
   font-weight: 700;

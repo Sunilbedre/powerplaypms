@@ -12,7 +12,12 @@ import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import styles from "./../../inner.module.css";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const services = await getServices();
+  return services.map((svc) => ({ slug: svc.slug }));
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;

@@ -22,7 +22,7 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
 });
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.powerplaypfs.in"),
