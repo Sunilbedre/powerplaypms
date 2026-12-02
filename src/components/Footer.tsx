@@ -26,13 +26,6 @@ export function Footer({ settings }: Props) {
               href="/"
               className={styles.logoContainer}
               aria-label="POWERPLAY Home"
-              style={{
-                backgroundColor: "#FFFFFF",
-                padding: "12px 18px",
-                borderRadius: "8px",
-                boxShadow: "0 4px 14px rgba(0, 0, 0, 0.18)",
-                maxWidth: "100%",
-              }}
             >
               <BrandLogo
                 logoUrl={settings.logoUrl}

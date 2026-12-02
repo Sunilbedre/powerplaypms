@@ -40,7 +40,7 @@ export default async function PrivacyPolicyPage() {
 
       <section className="section section-white">
         <div className="container" style={{ maxWidth: "880px" }}>
-          <p className="lead-p" style={{ color: "var(--color-dark-text)", marginBottom: "32px" }}>
+          <p className="lead-p" style={{ color: "var(--color-text)", marginBottom: "32px" }}>
             {privacy.intro}
           </p>
 

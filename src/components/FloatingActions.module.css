@@ -1,0 +1,60 @@
+.whatsapp {
+  position: fixed;
+  right: 20px;
+  bottom: 82px;
+  z-index: 900;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background-color: #128c7e;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(6, 29, 48, 0.25);
+}
+
+.bar {
+  display: none;
+}
+
+.call,
+.enquire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.call {
+  background: var(--color-navy);
+  color: #ffffff;
+}
+
+.enquire {
+  background: var(--color-orange);
+  color: var(--color-deep-navy);
+}
+
+@media (max-width: 767px) {
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 10px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    background: #ffffff;
+    border-top: 1px solid var(--color-border);
+    padding: 10px 16px;
+    box-shadow: 0 -6px 20px rgba(6, 29, 48, 0.1);
+  }
+}

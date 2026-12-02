@@ -133,7 +133,7 @@ export function EnquiryForm({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "14px" }}>
-          <CheckCircle2 size={28} color="#008B98" />
+          <CheckCircle2 size={28} color="var(--color-teal)" />
           <h3 className="h3-sub" style={{ color: "var(--color-navy)" }}>
             Enquiry Submitted Successfully
           </h3>
@@ -149,7 +149,7 @@ export function EnquiryForm({
             borderRadius: "var(--radius-sm)",
             padding: "10px 16px",
             marginBottom: "20px",
-            fontSize: "14px",
+            fontSize: "15px",
           }}
         >
           Reference Number: <strong style={{ color: "var(--color-navy)" }}>{successInfo.referenceNo}</strong>
@@ -210,7 +210,7 @@ export function EnquiryForm({
             color: "#A8071A",
             padding: "12px 14px",
             borderRadius: "var(--radius-sm)",
-            fontSize: "14px",
+            fontSize: "15px",
             marginBottom: "18px",
           }}
         >
@@ -233,7 +233,7 @@ export function EnquiryForm({
             onChange={(e) => setFullName(e.target.value)}
             required
           />
-          {fieldErrors.fullName && <span style={{ color: "#C41D2D", fontSize: "12.5px" }}>{fieldErrors.fullName}</span>}
+          {fieldErrors.fullName && <span className="form-error">{fieldErrors.fullName}</span>}
         </div>
 
         <div className="form-field">
@@ -265,7 +265,7 @@ export function EnquiryForm({
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          {fieldErrors.email && <span style={{ color: "#C41D2D", fontSize: "12.5px" }}>{fieldErrors.email}</span>}
+          {fieldErrors.email && <span className="form-error">{fieldErrors.email}</span>}
         </div>
 
         <div className="form-field">
@@ -282,7 +282,7 @@ export function EnquiryForm({
             onChange={(e) => setMobile(e.target.value)}
             required
           />
-          {fieldErrors.mobile && <span style={{ color: "#C41D2D", fontSize: "12.5px" }}>{fieldErrors.mobile}</span>}
+          {fieldErrors.mobile && <span className="form-error">{fieldErrors.mobile}</span>}
         </div>
 
         <div className="form-field">
@@ -300,7 +300,7 @@ export function EnquiryForm({
             required
           />
           {fieldErrors.propertyLocation && (
-            <span style={{ color: "#C41D2D", fontSize: "12.5px" }}>{fieldErrors.propertyLocation}</span>
+            <span className="form-error">{fieldErrors.propertyLocation}</span>
           )}
         </div>
 
@@ -324,7 +324,7 @@ export function EnquiryForm({
             ))}
           </select>
           {fieldErrors.propertyType && (
-            <span style={{ color: "#C41D2D", fontSize: "12.5px" }}>{fieldErrors.propertyType}</span>
+            <span className="form-error">{fieldErrors.propertyType}</span>
           )}
         </div>
       </div>
@@ -349,7 +349,7 @@ export function EnquiryForm({
           ))}
         </select>
         {fieldErrors.requiredService && (
-          <span style={{ color: "#C41D2D", fontSize: "12.5px" }}>{fieldErrors.requiredService}</span>
+          <span className="form-error">{fieldErrors.requiredService}</span>
         )}
       </div>
 
@@ -367,19 +367,19 @@ export function EnquiryForm({
           onChange={(e) => setMessage(e.target.value)}
           required
         />
-        {fieldErrors.message && <span style={{ color: "#C41D2D", fontSize: "12.5px" }}>{fieldErrors.message}</span>}
+        {fieldErrors.message && <span className="form-error">{fieldErrors.message}</span>}
       </div>
 
       <div style={{ marginTop: "18px" }}>
-        <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", cursor: "pointer", fontSize: "14px" }}>
+        <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", cursor: "pointer", fontSize: "15px" }}>
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            style={{ marginTop: "4px", width: "16px", height: "16px", accentColor: "#008B98" }}
+            style={{ marginTop: "4px", width: "16px", height: "16px", accentColor: "#007F85" }}
             required
           />
-          <span style={{ color: "var(--color-secondary-text)", lineHeight: 1.55 }}>
+          <span style={{ color: "var(--color-text)", lineHeight: 1.55 }}>
             I consent to POWERPLAY Property and Facility Solutions collecting and storing my enquiry details in
             accordance with the{" "}
             <Link href="/privacy-policy" style={{ color: "var(--color-teal)", fontWeight: 600, textDecoration: "underline" }}>
@@ -389,7 +389,7 @@ export function EnquiryForm({
           </span>
         </label>
         {fieldErrors.consent && (
-          <div style={{ color: "#C41D2D", fontSize: "12.5px", marginTop: "4px" }}>{fieldErrors.consent}</div>
+          <div className="form-error" style={{ marginTop: "4px" }}>{fieldErrors.consent}</div>
         )}
       </div>
 

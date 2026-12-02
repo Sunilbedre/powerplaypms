@@ -43,7 +43,7 @@ export function PartnerPortraitCard({ name, designation, experienceHighlight, ph
         position: "relative",
         borderRadius: "var(--radius-lg)",
         overflow: "hidden",
-        background: "linear-gradient(145deg, #032039 0%, #052747 62%, #006A9E 100%)",
+        background: "linear-gradient(145deg, #061D30 0%, #09263E 62%, #007F85 100%)",
         color: "#FFFFFF",
         padding: "40px 32px",
         minHeight: "340px",
@@ -62,15 +62,15 @@ export function PartnerPortraitCard({ name, designation, experienceHighlight, ph
             width: "76px",
             height: "76px",
             borderRadius: "12px",
-            border: "2px solid #FF9618",
-            backgroundColor: "rgba(255, 150, 24, 0.12)",
+            border: "2px solid var(--color-orange)",
+            backgroundColor: "rgba(255, 157, 24, 0.14)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             fontFamily: "var(--font-heading)",
             fontWeight: 800,
             fontSize: "24px",
-            color: "#FF9618",
+            color: "var(--color-orange)",
             letterSpacing: "0.04em",
             marginBottom: "24px",
           }}
@@ -83,10 +83,10 @@ export function PartnerPortraitCard({ name, designation, experienceHighlight, ph
             fontFamily: "var(--font-heading)",
             fontSize: "12px",
             fontWeight: 700,
-            letterSpacing: "0.1em",
+            letterSpacing: "1.4px",
             textTransform: "uppercase",
-            color: "#008B98",
-            backgroundColor: "#EAF5F6",
+            color: "var(--color-teal-hover)",
+            backgroundColor: "var(--color-light-teal)",
             display: "inline-block",
             padding: "4px 10px",
             borderRadius: "4px",
@@ -99,7 +99,7 @@ export function PartnerPortraitCard({ name, designation, experienceHighlight, ph
         <h3 className="h3-sub" style={{ color: "#FFFFFF", marginBottom: "6px" }}>
           {name}
         </h3>
-        <div style={{ color: "#DCE8EF", fontSize: "15px", fontWeight: 500 }}>
+        <div style={{ color: "var(--color-on-dark)", fontSize: "15px", fontWeight: 600 }}>
           {designation}
         </div>
       </div>
@@ -110,9 +110,9 @@ export function PartnerPortraitCard({ name, designation, experienceHighlight, ph
           zIndex: 2,
           marginTop: "28px",
           paddingTop: "16px",
-          borderTop: "1px solid rgba(255,255,255,0.15)",
-          fontSize: "13px",
-          color: "#C4D3DF",
+          borderTop: "1px solid rgba(255,255,255,0.2)",
+          fontSize: "14px",
+          color: "var(--color-on-dark)",
         }}
       >
         POWERPLAY Property and Facility Solutions • Bengaluru

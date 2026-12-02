@@ -75,26 +75,17 @@ export default async function IndustriesPage() {
 
                 <div className={styles.industryTextCol}>
                   <div className="eyebrow">SECTOR 0{idx + 1}</div>
-                  <h2 className="h2-section" style={{ marginBottom: "14px" }}>
+                  <h2 className="h2-section" style={{ marginBottom: "16px" }}>
                     {ind.title}
                   </h2>
                   <p className="body-p" style={{ marginBottom: "20px" }}>
                     {ind.detailedDesc}
                   </p>
 
-                  <ul
-                    style={{
-                      listStyle: "none",
-                      padding: 0,
-                      margin: "0 0 26px",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "10px",
-                    }}
-                  >
+                  <ul className="check-list" style={{ margin: "0 0 28px" }}>
                     {ind.capabilities.map((cap) => (
-                      <li key={cap} style={{ display: "flex", alignItems: "flex-start", gap: "10px", fontSize: "15px" }}>
-                        <CheckCircle2 size={17} color="#008B98" style={{ marginTop: "4px", flexShrink: 0 }} />
+                      <li key={cap}>
+                        <CheckCircle2 size={17} aria-hidden="true" />
                         <span>{cap}</span>
                       </li>
                     ))}

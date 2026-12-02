@@ -54,73 +54,55 @@ export default async function ContactUsPage() {
         <div className="container">
           <div className={styles.contactLayout}>
             {/* Left: Contact Information Card */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-              <div
-                style={{
-                  backgroundColor: "var(--color-navy)",
-                  color: "#FFFFFF",
-                  borderRadius: "var(--radius-lg)",
-                  padding: "32px",
-                  boxShadow: "var(--shadow-md)",
-                }}
-              >
+            <div className={styles.stack} style={{ gap: "24px" }}>
+              <div className={styles.contactCard}>
                 <div className="eyebrow eyebrow-light">OFFICE &amp; LEADERSHIP</div>
-                <h2 className="h3-sub" style={{ color: "#FFFFFF", marginBottom: "22px" }}>
-                  {settings.companyName}
-                </h2>
+                <h2 className="h3-sub">{settings.companyName}</h2>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: "18px", fontSize: "15px" }}>
-                  <div style={{ display: "flex", alignItems: "flex-start", gap: "14px" }}>
-                    <UserCheck size={20} color="#FF9618" style={{ marginTop: "3px", flexShrink: 0 }} />
+                <div className={styles.contactRows}>
+                  <div className={styles.contactRow}>
+                    <UserCheck size={20} aria-hidden="true" />
                     <div>
-                      <div style={{ fontWeight: 700, color: "#FFFFFF" }}>{settings.contactPerson}</div>
-                      <div style={{ color: "#C8D6E2", fontSize: "14px" }}>{settings.contactDesignation}</div>
+                      <div className={styles.contactValue}>{settings.contactPerson}</div>
+                      <div className={styles.contactSub}>{settings.contactDesignation}</div>
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", alignItems: "flex-start", gap: "14px" }}>
-                    <Phone size={20} color="#FF9618" style={{ marginTop: "3px", flexShrink: 0 }} />
+                  <div className={styles.contactRow}>
+                    <Phone size={20} aria-hidden="true" />
                     <div>
-                      <div style={{ fontSize: "12px", color: "#9EB2C2", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                        Phone
-                      </div>
-                      <a href={telHref} style={{ color: "#FFFFFF", fontWeight: 600 }}>
+                      <div className={styles.contactLabel}>Phone</div>
+                      <a href={telHref} className={styles.contactValue}>
                         {settings.phone}
                       </a>
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", alignItems: "flex-start", gap: "14px" }}>
-                    <Mail size={20} color="#FF9618" style={{ marginTop: "3px", flexShrink: 0 }} />
+                  <div className={styles.contactRow}>
+                    <Mail size={20} aria-hidden="true" />
                     <div>
-                      <div style={{ fontSize: "12px", color: "#9EB2C2", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                        Email
-                      </div>
-                      <a href={`mailto:${settings.email}`} style={{ color: "#FFFFFF", fontWeight: 600, wordBreak: "break-word" }}>
+                      <div className={styles.contactLabel}>Email</div>
+                      <a href={`mailto:${settings.email}`} className={styles.contactValue}>
                         {settings.email}
                       </a>
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", alignItems: "flex-start", gap: "14px" }}>
-                    <Globe size={20} color="#FF9618" style={{ marginTop: "3px", flexShrink: 0 }} />
+                  <div className={styles.contactRow}>
+                    <Globe size={20} aria-hidden="true" />
                     <div>
-                      <div style={{ fontSize: "12px", color: "#9EB2C2", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                        Website
-                      </div>
-                      <a href={settings.domain} style={{ color: "#FFFFFF", fontWeight: 600 }}>
+                      <div className={styles.contactLabel}>Website</div>
+                      <a href={settings.domain} className={styles.contactValue}>
                         www.powerplaypfs.in
                       </a>
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", alignItems: "flex-start", gap: "14px" }}>
-                    <MapPin size={20} color="#FF9618" style={{ marginTop: "3px", flexShrink: 0 }} />
+                  <div className={styles.contactRow}>
+                    <MapPin size={20} aria-hidden="true" />
                     <div>
-                      <div style={{ fontSize: "12px", color: "#9EB2C2", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                        Office Address
-                      </div>
-                      <address style={{ fontStyle: "normal", color: "#E3ECF3", lineHeight: 1.65 }}>
+                      <div className={styles.contactLabel}>Office Address</div>
+                      <address className={styles.contactAddress}>
                         {settings.addressLine1}
                         <br />
                         {settings.addressLine2}
@@ -134,14 +116,7 @@ export default async function ContactUsPage() {
 
               {/* Verified Map Embed — rendered only after verified office coordinates are enabled in CMS */}
               {settings.mapsEmbedEnabled && settings.mapsEmbedUrl ? (
-                <div
-                  style={{
-                    borderRadius: "var(--radius-lg)",
-                    overflow: "hidden",
-                    border: "1px solid var(--color-border)",
-                    backgroundColor: "var(--color-white)",
-                  }}
-                >
+                <div className={styles.mapFrame}>
                   <iframe
                     src={settings.mapsEmbedUrl}
                     title="POWERPLAY Office Location Map"
@@ -153,21 +128,14 @@ export default async function ContactUsPage() {
                   />
                 </div>
               ) : (
-                <div
-                  style={{
-                    backgroundColor: "var(--color-white)",
-                    border: "1px solid var(--color-border)",
-                    borderRadius: "var(--radius-lg)",
-                    padding: "24px",
-                  }}
-                >
+                <div className="panel">
                   <div className="eyebrow" style={{ marginBottom: "6px" }}>
                     BENGALURU OFFICE LOCATION
                   </div>
                   <p className="card-p" style={{ marginBottom: "10px" }}>
                     {settings.addressLine1} {settings.addressLine2} {settings.addressLine3}
                   </p>
-                  <p style={{ fontSize: "13px", color: "var(--color-secondary-text)", margin: 0 }}>
+                  <p className={styles.mapNote}>
                     Interactive map preview can be enabled in the CMS portal once exact pin verification is confirmed.
                   </p>
                 </div>

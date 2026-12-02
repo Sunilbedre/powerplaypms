@@ -95,7 +95,7 @@ export function FacilityEcosystemDiagram() {
   return (
     <div
       style={{
-        background: "linear-gradient(135deg, #032039 0%, #052747 65%, #004e66 100%)",
+        background: "linear-gradient(135deg, #061d30 0%, #09263e 65%, #00525a 100%)",
         borderRadius: "var(--radius-lg)",
         padding: "40px 28px",
         color: "#FFFFFF",
@@ -104,10 +104,10 @@ export function FacilityEcosystemDiagram() {
     >
       <div style={{ textAlign: "center", maxWidth: "660px", margin: "0 auto 32px" }}>
         <div className="eyebrow eyebrow-light">SINGLE POINT OF ACCOUNTABILITY</div>
-        <h2 className="h2-section" style={{ color: "#FFFFFF", marginBottom: "10px" }}>
+        <h2 className="h2-section" style={{ color: "#FFFFFF", marginBottom: "16px" }}>
           POWERPLAY Facility Ecosystem
         </h2>
-        <p style={{ color: "#D0DBE4", fontSize: "15px", margin: 0 }}>
+        <p className="lead-p" style={{ color: "var(--color-on-dark)" }}>
           Select any capability around the core to inspect how our coordinated management approach connects every property function.
         </p>
       </div>
@@ -133,8 +133,8 @@ export function FacilityEcosystemDiagram() {
                 textAlign: "left",
                 padding: "16px",
                 borderRadius: "var(--radius-md)",
-                border: isActive ? "1px solid #FF9618" : "1px solid rgba(255,255,255,0.14)",
-                background: isActive ? "rgba(255, 150, 24, 0.14)" : "rgba(255,255,255,0.05)",
+                border: isActive ? "1px solid var(--color-orange)" : "1px solid rgba(255,255,255,0.14)",
+                background: isActive ? "rgba(255, 157, 24, 0.16)" : "rgba(255,255,255,0.05)",
                 color: "#FFFFFF",
                 cursor: "pointer",
                 transition: "all 0.2s ease",
@@ -143,8 +143,8 @@ export function FacilityEcosystemDiagram() {
                 gap: "12px",
               }}
             >
-              <Icon size={20} color={isActive ? "#FF9618" : "#008B98"} style={{ flexShrink: 0 }} />
-              <span style={{ fontFamily: "var(--font-heading)", fontWeight: 650, fontSize: "14px" }}>
+              <Icon size={20} color={isActive ? "var(--color-orange)" : "#3FB8BE"} style={{ flexShrink: 0 }} />
+              <span style={{ fontFamily: "var(--font-heading)", fontWeight: 650, fontSize: "15px" }}>
                 {node.label}
               </span>
             </button>
@@ -158,10 +158,10 @@ export function FacilityEcosystemDiagram() {
           margin: "24px auto",
           maxWidth: "740px",
           background: "#FFFFFF",
-          color: "#172B3D",
+          color: "var(--color-text)",
           borderRadius: "var(--radius-lg)",
           padding: "26px 28px",
-          borderTop: "4px solid #FF9618",
+          borderTop: "4px solid var(--color-orange)",
           boxShadow: "0 16px 36px rgba(0,0,0,0.28)",
           display: "flex",
           flexWrap: "wrap",
@@ -173,18 +173,18 @@ export function FacilityEcosystemDiagram() {
         <div style={{ flex: "1 1 360px" }}>
           <div
             style={{
-              fontFamily: "var(--font-heading)",
-              fontSize: "11px",
+              fontFamily: "var(--font-body)",
+              fontSize: "12px",
               fontWeight: 700,
-              letterSpacing: "0.09em",
+              letterSpacing: "1.4px",
               textTransform: "uppercase",
-              color: "#008B98",
+              color: "var(--color-teal-hover)",
               marginBottom: "4px",
             }}
           >
             POWERPLAY CENTRAL MANAGEMENT HUB
           </div>
-          <h3 className="h3-sub" style={{ color: "#052747", marginBottom: "6px" }}>
+          <h3 className="h3-sub" style={{ color: "var(--color-heading)", marginBottom: "6px" }}>
             {active.label}
           </h3>
           <p className="card-p" style={{ margin: 0 }}>
@@ -217,8 +217,8 @@ export function FacilityEcosystemDiagram() {
                 textAlign: "left",
                 padding: "16px",
                 borderRadius: "var(--radius-md)",
-                border: isActive ? "1px solid #FF9618" : "1px solid rgba(255,255,255,0.14)",
-                background: isActive ? "rgba(255, 150, 24, 0.14)" : "rgba(255,255,255,0.05)",
+                border: isActive ? "1px solid var(--color-orange)" : "1px solid rgba(255,255,255,0.14)",
+                background: isActive ? "rgba(255, 157, 24, 0.16)" : "rgba(255,255,255,0.05)",
                 color: "#FFFFFF",
                 cursor: "pointer",
                 transition: "all 0.2s ease",
@@ -227,8 +227,8 @@ export function FacilityEcosystemDiagram() {
                 gap: "12px",
               }}
             >
-              <Icon size={20} color={isActive ? "#FF9618" : "#008B98"} style={{ flexShrink: 0 }} />
-              <span style={{ fontFamily: "var(--font-heading)", fontWeight: 650, fontSize: "14px" }}>
+              <Icon size={20} color={isActive ? "var(--color-orange)" : "#3FB8BE"} style={{ flexShrink: 0 }} />
+              <span style={{ fontFamily: "var(--font-heading)", fontWeight: 650, fontSize: "15px" }}>
                 {node.label}
               </span>
             </button>

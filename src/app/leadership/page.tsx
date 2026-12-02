@@ -66,19 +66,11 @@ export default async function LeadershipPage() {
               <h2 className="h2-section" style={{ marginBottom: "8px" }}>
                 {leadership.name}
               </h2>
-              <p
-                style={{
-                  fontFamily: "var(--font-heading)",
-                  fontSize: "17px",
-                  fontWeight: 650,
-                  color: "var(--color-teal)",
-                  marginBottom: "22px",
-                }}
-              >
+              <p className={styles.leaderRole}>
                 {leadership.designation} • {leadership.experienceHighlight}
               </p>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: "15px" }}>
+              <div className={styles.stackTight}>
                 {leadership.bioParagraphs.map((para, idx) => (
                   <p key={idx} className="body-p">
                     {para}
@@ -94,45 +86,45 @@ export default async function LeadershipPage() {
       <section className="section section-offwhite">
         <div className="container">
           <div className="grid-3">
-            <div className="card" style={{ padding: "var(--card-p)" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "18px" }}>
-                <GraduationCap size={22} color="#008B98" />
-                <h3 className="h4-card">Academic Qualifications</h3>
+            <div className="panel">
+              <div className={styles.credHead}>
+                <GraduationCap size={24} aria-hidden="true" />
+                <h3 className="h-feature">Academic Qualifications</h3>
               </div>
-              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
+              <ul className="check-list">
                 {leadership.academicQualifications.map((q) => (
-                  <li key={q} style={{ display: "flex", alignItems: "flex-start", gap: "10px", fontSize: "15px" }}>
-                    <CheckCircle2 size={16} color="#008B98" style={{ marginTop: "4px", flexShrink: 0 }} />
+                  <li key={q}>
+                    <CheckCircle2 size={17} aria-hidden="true" />
                     <span>{q}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="card" style={{ padding: "var(--card-p)" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "18px" }}>
-                <Award size={22} color="#008B98" />
-                <h3 className="h4-card">Leadership &amp; Professional Training</h3>
+            <div className="panel">
+              <div className={styles.credHead}>
+                <Award size={24} aria-hidden="true" />
+                <h3 className="h-feature">Leadership &amp; Professional Training</h3>
               </div>
-              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
+              <ul className="check-list">
                 {leadership.leadershipTraining.map((t) => (
-                  <li key={t} style={{ display: "flex", alignItems: "flex-start", gap: "10px", fontSize: "15px" }}>
-                    <CheckCircle2 size={16} color="#008B98" style={{ marginTop: "4px", flexShrink: 0 }} />
+                  <li key={t}>
+                    <CheckCircle2 size={17} aria-hidden="true" />
                     <span>{t}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="card" style={{ padding: "var(--card-p)" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "18px" }}>
-                <Users size={22} color="#008B98" />
-                <h3 className="h4-card">Service &amp; Community Experience</h3>
+            <div className="panel">
+              <div className={styles.credHead}>
+                <Users size={24} aria-hidden="true" />
+                <h3 className="h-feature">Service &amp; Community Experience</h3>
               </div>
-              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
+              <ul className="check-list">
                 {leadership.serviceCommunityExperience.map((s) => (
-                  <li key={s} style={{ display: "flex", alignItems: "flex-start", gap: "10px", fontSize: "15px" }}>
-                    <CheckCircle2 size={16} color="#008B98" style={{ marginTop: "4px", flexShrink: 0 }} />
+                  <li key={s}>
+                    <CheckCircle2 size={17} aria-hidden="true" />
                     <span>{s}</span>
                   </li>
                 ))}
@@ -140,58 +132,24 @@ export default async function LeadershipPage() {
             </div>
           </div>
 
-          <p
-            style={{
-              marginTop: "22px",
-              fontSize: "13.5px",
-              color: "var(--color-secondary-text)",
-              backgroundColor: "var(--color-white)",
-              border: "1px solid var(--color-border)",
-              borderRadius: "var(--radius-sm)",
-              padding: "12px 16px",
-            }}
-          >
-            {leadership.credentialsDisclaimer}
-          </p>
+          <p className={styles.disclaimer}>{leadership.credentialsDisclaimer}</p>
         </div>
       </section>
 
       {/* Previous Professional Exposure (Clean Text-Based Layout) */}
       <section className="section section-white">
         <div className="container">
-          <div style={{ maxWidth: "740px", marginBottom: "28px" }}>
+          <div className="section-head">
             <div className="eyebrow">CAREER BACKGROUND</div>
-            <h2 className="h2-section" style={{ marginBottom: "10px" }}>
-              Previous Professional Exposure
-            </h2>
-            <p className="card-p">{leadership.previousExposureDisclaimer}</p>
+            <h2 className="h2-section">Previous Professional Exposure</h2>
+            <p className="lead-p">{leadership.previousExposureDisclaimer}</p>
           </div>
 
-          <div className="grid-3" style={{ gap: "18px" }}>
+          <div className="grid-3">
             {leadership.previousProfessionalExposure.map((org) => (
-              <div
-                key={org}
-                style={{
-                  padding: "20px 24px",
-                  borderRadius: "var(--radius-md)",
-                  border: "1px solid var(--color-border)",
-                  backgroundColor: "var(--color-off-white)",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "12px",
-                }}
-              >
-                <Briefcase size={18} color="#052747" aria-hidden="true" />
-                <span
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    fontSize: "17px",
-                    fontWeight: 700,
-                    color: "var(--color-navy)",
-                  }}
-                >
-                  {org}
-                </span>
+              <div key={org} className={styles.orgTile}>
+                <Briefcase size={20} aria-hidden="true" />
+                <span>{org}</span>
               </div>
             ))}
           </div>
@@ -201,38 +159,16 @@ export default async function LeadershipPage() {
       {/* What This Means for Clients */}
       <section className="section section-light-teal">
         <div className="container">
-          <div style={{ maxWidth: "680px", marginBottom: "36px" }}>
+          <div className="section-head">
             <div className="eyebrow">CLIENT VALUE</div>
             <h2 className="h2-section">What This Means for Clients</h2>
           </div>
 
-          <div className="grid-4" style={{ gap: "18px" }}>
+          <div className="grid-4">
             {leadership.clientBenefits.map((benefit) => (
-              <div
-                key={benefit}
-                style={{
-                  backgroundColor: "var(--color-white)",
-                  border: "1px solid var(--color-border)",
-                  borderRadius: "var(--radius-md)",
-                  padding: "22px 20px",
-                  display: "flex",
-                  alignItems: "flex-start",
-                  gap: "12px",
-                  boxShadow: "var(--shadow-xs)",
-                }}
-              >
-                <Shield size={18} color="#008B98" style={{ marginTop: "3px", flexShrink: 0 }} />
-                <span
-                  style={{
-                    fontFamily: "var(--font-heading)",
-                    fontSize: "15px",
-                    fontWeight: 650,
-                    color: "var(--color-navy)",
-                    lineHeight: 1.4,
-                  }}
-                >
-                  {benefit}
-                </span>
+              <div key={benefit} className={styles.benefitTile}>
+                <Shield size={20} aria-hidden="true" />
+                <span>{benefit}</span>
               </div>
             ))}
           </div>

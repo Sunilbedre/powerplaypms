@@ -131,7 +131,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         <div className="container">
           <div className={styles.serviceLayout}>
             {/* Left Column: Detailed Service Content */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
+            <div className={styles.stack}>
               {/* Lead Photo */}
               <div className={styles.photoBox}>
                 <Image
@@ -151,7 +151,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                       src="/images/corporate-offices.webp"
                       alt="Commercial interior spaces and civil infrastructure"
                       fill
-                      sizes="(max-width: 640px) 100vw, 28vw"
+                      sizes="(max-width: 767px) 100vw, 28vw"
                       style={{ objectFit: "cover" }}
                     />
                   </div>
@@ -160,7 +160,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                       src="/images/residential-communities.webp"
                       alt="Residential property grounds and swimming pool amenities"
                       fill
-                      sizes="(max-width: 640px) 100vw, 28vw"
+                      sizes="(max-width: 767px) 100vw, 28vw"
                       style={{ objectFit: "cover" }}
                     />
                   </div>
@@ -169,9 +169,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
               {/* Intro Paragraphs */}
               {svc.content.introParagraphs && svc.content.introParagraphs.length > 0 && (
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                <div className={styles.introStack}>
                   {svc.content.introParagraphs.map((para, i) => (
-                    <p key={i} className="lead-p" style={{ color: "var(--color-dark-text)" }}>
+                    <p key={i} className={`lead-p ${styles.introText}`}>
                       {para}
                     </p>
                   ))}
@@ -179,46 +179,18 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               )}
 
               {/* Service Sections */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+              <div className={styles.stack} style={{ gap: "24px" }}>
                 {svc.content.sections.map((sec) => (
-                  <div
-                    key={sec.heading}
-                    style={{
-                      backgroundColor: "var(--color-off-white)",
-                      border: "1px solid var(--color-border)",
-                      borderRadius: "var(--radius-lg)",
-                      padding: "28px",
-                    }}
-                  >
-                    <h2 className="h3-sub" style={{ marginBottom: "10px" }}>
-                      {sec.heading}
-                    </h2>
+                  <div key={sec.heading} className={styles.contentCard}>
+                    <h2 className="h3-sub">{sec.heading}</h2>
                     {sec.description && (
-                      <p className="body-p" style={{ marginBottom: sec.items ? "16px" : 0 }}>
-                        {sec.description}
-                      </p>
+                      <p className={`body-p ${sec.items ? styles.cardIntro : ""}`}>{sec.description}</p>
                     )}
                     {sec.items && sec.items.length > 0 && (
-                      <ul
-                        style={{
-                          listStyle: "none",
-                          padding: 0,
-                          margin: 0,
-                          display: "grid",
-                          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                          gap: "10px 20px",
-                        }}
-                      >
+                      <ul className={`check-list ${styles.checkGrid}`}>
                         {sec.items.map((item) => (
-                          <li
-                            key={item}
-                            style={{ display: "flex", alignItems: "flex-start", gap: "9px", fontSize: "15px" }}
-                          >
-                            <CheckCircle2
-                              size={16}
-                              color="#008B98"
-                              style={{ marginTop: "4px", flexShrink: 0 }}
-                            />
+                          <li key={item}>
+                            <CheckCircle2 size={17} aria-hidden="true" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -230,20 +202,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
               {/* Compliance Disclaimer on Safety, Security & Compliance */}
               {svc.content.complianceNote && (
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: "12px",
-                    backgroundColor: "var(--color-light-teal)",
-                    border: "1px solid rgba(0,139,152,0.3)",
-                    borderRadius: "var(--radius-md)",
-                    padding: "16px 20px",
-                    fontSize: "14px",
-                    color: "var(--color-navy)",
-                  }}
-                >
-                  <Info size={18} color="#008B98" style={{ marginTop: "2px", flexShrink: 0 }} />
+                <div className={styles.notice}>
+                  <Info size={18} aria-hidden="true" />
                   <span>{svc.content.complianceNote}</span>
                 </div>
               )}
@@ -251,20 +211,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               {/* Key Benefits (IFM Page) */}
               {svc.content.benefits && svc.content.benefits.length > 0 && (
                 <div>
-                  <div className="eyebrow">KEY BENEFITS</div>
-                  <h2 className="h2-section" style={{ marginBottom: "20px" }}>
-                    Why Single-Point Facility Management Matters
-                  </h2>
-                  <div className="grid-3" style={{ gap: "18px" }}>
+                  <div className={styles.blockHead}>
+                    <div className="eyebrow">KEY BENEFITS</div>
+                    <h2 className="h2-section">Why Single-Point Facility Management Matters</h2>
+                  </div>
+                  <div className="grid-3">
                     {svc.content.benefits.map((b) => (
-                      <div
-                        key={b.title}
-                        className="card"
-                        style={{ padding: "22px", borderTop: "3px solid var(--color-orange)" }}
-                      >
-                        <h3 className="h4-card" style={{ marginBottom: "8px" }}>
-                          {b.title}
-                        </h3>
+                      <div key={b.title} className={`card ${styles.benefitCard}`}>
+                        <h3 className="h-feature">{b.title}</h3>
                         <p className="card-p">{b.description}</p>
                       </div>
                     ))}
@@ -275,44 +229,17 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               {/* Surface Treatment Process (Painting, Coatings & Décor Page) */}
               {svc.content.processSteps && svc.content.processSteps.length > 0 && (
                 <div>
-                  <div className="eyebrow">SURFACE TREATMENT PROCESS</div>
-                  <h2 className="h2-section" style={{ marginBottom: "10px" }}>
-                    Disciplined Execution from Substrate to Finish
-                  </h2>
-                  {svc.content.processNote && (
-                    <p className="card-p" style={{ marginBottom: "22px" }}>
-                      {svc.content.processNote}
-                    </p>
-                  )}
-                  <div className="grid-3" style={{ gap: "16px" }}>
+                  <div className={styles.blockHead}>
+                    <div className="eyebrow">SURFACE TREATMENT PROCESS</div>
+                    <h2 className="h2-section">Disciplined Execution from Substrate to Finish</h2>
+                    {svc.content.processNote && <p className="lead-p">{svc.content.processNote}</p>}
+                  </div>
+                  <div className="grid-3">
                     {svc.content.processSteps.map((step) => (
-                      <div
-                        key={step.step}
-                        style={{
-                          backgroundColor: "var(--color-white)",
-                          border: "1px solid var(--color-border)",
-                          borderTop: "3px solid var(--color-teal)",
-                          borderRadius: "var(--radius-md)",
-                          padding: "20px",
-                        }}
-                      >
-                        <div
-                          style={{
-                            fontFamily: "var(--font-heading)",
-                            fontSize: "12px",
-                            fontWeight: 800,
-                            color: "var(--color-orange)",
-                            marginBottom: "6px",
-                          }}
-                        >
-                          STEP {step.step}
-                        </div>
-                        <h3 className="h4-card" style={{ marginBottom: "6px" }}>
-                          {step.title}
-                        </h3>
-                        <p className="card-p" style={{ fontSize: "14px" }}>
-                          {step.description}
-                        </p>
+                      <div key={step.step} className={styles.stepCard}>
+                        <div className={styles.stepLabel}>STEP {step.step}</div>
+                        <h3 className="h-feature">{step.title}</h3>
+                        <p className="card-p">{step.description}</p>
                       </div>
                     ))}
                   </div>
@@ -321,74 +248,25 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </div>
 
             {/* Right Column: Navigation + Direct Consultation Form */}
-            <aside style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-              <div
-                style={{
-                  backgroundColor: "var(--color-navy)",
-                  color: "#FFFFFF",
-                  borderRadius: "var(--radius-lg)",
-                  padding: "26px",
-                }}
-              >
+            <aside className={styles.sidebar}>
+              <div className={styles.sideDark}>
                 <div className="eyebrow eyebrow-light">EXPLORE THIS DIVISION</div>
-                <h3 className="h4-card" style={{ color: "#FFFFFF", marginBottom: "16px" }}>
-                  Related Services
-                </h3>
-                <ul
-                  style={{
-                    listStyle: "none",
-                    padding: 0,
-                    margin: 0,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "10px",
-                  }}
-                >
+                <h3 className="h-feature">Related Services</h3>
+                <ul className={styles.sideList}>
                   {siblingServices.map((rel) => (
                     <li key={rel.slug}>
-                      <Link
-                        href={`/services/${rel.slug}`}
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          padding: "11px 14px",
-                          borderRadius: "var(--radius-sm)",
-                          backgroundColor: "rgba(255,255,255,0.07)",
-                          color: "#EAF5F6",
-                          fontSize: "14px",
-                          fontWeight: 600,
-                        }}
-                      >
+                      <Link href={`/services/${rel.slug}`} className={styles.sideLink}>
                         <span>{rel.title}</span>
-                        <ArrowRight size={15} color="#FF9618" />
+                        <ArrowRight size={16} aria-hidden="true" />
                       </Link>
                     </li>
                   ))}
                 </ul>
 
-                <div
-                  style={{
-                    marginTop: "20px",
-                    paddingTop: "18px",
-                    borderTop: "1px solid rgba(255,255,255,0.14)",
-                  }}
-                >
-                  <div style={{ fontSize: "13px", color: "#C5D4E0", marginBottom: "6px" }}>
-                    Speak directly with our team
-                  </div>
-                  <a
-                    href={`tel:${settings.phone.replace(/[^+\d]/g, "")}`}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      color: "#FF9618",
-                      fontWeight: 700,
-                      fontSize: "16px",
-                    }}
-                  >
-                    <Phone size={16} />
+                <div className={styles.sideContact}>
+                  <div className={styles.sideContactLabel}>Speak directly with our team</div>
+                  <a href={`tel:${settings.phone.replace(/[^+\d]/g, "")}`} className={styles.sidePhone}>
+                    <Phone size={16} aria-hidden="true" />
                     <span>{settings.phone}</span>
                   </a>
                 </div>

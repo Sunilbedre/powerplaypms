@@ -68,12 +68,18 @@ const PAINTING_LINKS = [
   },
 ];
 
+const DIVISIONS = [
+  { key: "ifm" as const, tag: "Division 01", title: "Integrated Facility Solutions", links: IFM_LINKS },
+  { key: "painting" as const, tag: "Division 02", title: "Painting, Coatings & Décor", links: PAINTING_LINKS },
+];
+
 export function Header({ settings }: Props) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [openDivision, setOpenDivision] = useState<"ifm" | "painting" | null>(null);
   const megaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -121,11 +127,11 @@ export function Header({ settings }: Props) {
           </div>
           <div className={styles.topBarRight}>
             <a href={telHref} className={styles.topBarLink}>
-              <Phone size={13} aria-hidden="true" />
+              <Phone size={14} aria-hidden="true" />
               <span>{settings.phone}</span>
             </a>
             <a href={`mailto:${settings.email}`} className={styles.topBarLink}>
-              <Mail size={13} aria-hidden="true" />
+              <Mail size={14} aria-hidden="true" />
               <span>{settings.email}</span>
             </a>
           </div>
@@ -139,7 +145,6 @@ export function Header({ settings }: Props) {
             <BrandLogo
               logoUrl={settings.logoUrl}
               companyName={settings.companyName}
-              compact={scrolled}
               className={styles.logoScale}
             />
           </Link>
@@ -173,65 +178,36 @@ export function Header({ settings }: Props) {
               >
                 <span>Our Services</span>
                 <ChevronDown
-                  size={15}
+                  size={16}
                   aria-hidden="true"
-                  style={{
-                    transform: megaOpen ? "rotate(180deg)" : "rotate(0deg)",
-                    transition: "transform 0.2s ease",
-                  }}
+                  className={`${styles.chev} ${megaOpen ? styles.chevOpen : ""}`}
                 />
               </button>
 
               {megaOpen && (
                 <div className={styles.megaMenu} role="region" aria-label="Our Services Menu">
                   <div className={styles.megaGrid}>
-                    <div>
-                      <div className={styles.megaColHeader}>
-                        <div>
-                          <span className={styles.megaDivisionTag}>Division 01</span>
-                          <div className={styles.megaDivisionTitle}>
-                            Integrated Facility Solutions
-                          </div>
+                    {DIVISIONS.map((division) => (
+                      <div key={division.key}>
+                        <div className={styles.megaColHeader}>
+                          <span className={styles.megaDivisionTag}>{division.tag}</span>
+                          <div className={styles.megaDivisionTitle}>{division.title}</div>
                         </div>
+                        <ul className={styles.megaList}>
+                          {division.links.map((item) => (
+                            <li key={item.href}>
+                              <Link href={item.href} className={styles.megaItemLink}>
+                                <div className={styles.megaItemText}>
+                                  <span className={styles.megaItemTitle}>{item.title}</span>
+                                  <span className={styles.megaItemDesc}>{item.desc}</span>
+                                </div>
+                                <ChevronRight size={16} className={styles.megaArrow} aria-hidden="true" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul className={styles.megaList}>
-                        {IFM_LINKS.map((item) => (
-                          <li key={item.href}>
-                            <Link href={item.href} className={styles.megaItemLink}>
-                              <div>
-                                <span className={styles.megaItemTitle}>{item.title}</span>
-                                <span className={styles.megaItemDesc}>{item.desc}</span>
-                              </div>
-                              <ChevronRight size={15} color="#008B98" aria-hidden="true" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div>
-                      <div className={styles.megaColHeader}>
-                        <div>
-                          <span className={styles.megaDivisionTag}>Division 02</span>
-                          <div className={styles.megaDivisionTitle}>
-                            Painting, Coatings &amp; Décor
-                          </div>
-                        </div>
-                      </div>
-                      <ul className={styles.megaList}>
-                        {PAINTING_LINKS.map((item) => (
-                          <li key={item.href}>
-                            <Link href={item.href} className={styles.megaItemLink}>
-                              <div>
-                                <span className={styles.megaItemTitle}>{item.title}</span>
-                                <span className={styles.megaItemDesc}>{item.desc}</span>
-                              </div>
-                              <ChevronRight size={15} color="#008B98" aria-hidden="true" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    ))}
                   </div>
                 </div>
               )}
@@ -299,33 +275,55 @@ export function Header({ settings }: Props) {
               <li>
                 <button
                   type="button"
-                  className={styles.mobileNavLink}
+                  className={`${styles.mobileNavLink} ${isServicesActive ? styles.mobileNavLinkActive : ""}`}
                   aria-expanded={mobileServicesOpen}
+                  aria-controls="mobile-services-accordion"
                   onClick={() => setMobileServicesOpen((prev) => !prev)}
                 >
                   <span>Our Services</span>
                   <ChevronDown
                     size={18}
-                    style={{
-                      transform: mobileServicesOpen ? "rotate(180deg)" : "rotate(0deg)",
-                      transition: "transform 0.2s ease",
-                    }}
+                    aria-hidden="true"
+                    className={`${styles.chev} ${mobileServicesOpen ? styles.chevOpen : ""}`}
                   />
                 </button>
                 {mobileServicesOpen && (
-                  <div className={styles.mobileSubGroup}>
-                    <div className={styles.mobileSubHeading}>Division 01 — Facility Solutions</div>
-                    {IFM_LINKS.map((item) => (
-                      <Link key={item.href} href={item.href} className={styles.mobileSubLink}>
-                        {item.title}
-                      </Link>
-                    ))}
-                    <div className={styles.mobileSubHeading}>Division 02 — Painting &amp; Coatings</div>
-                    {PAINTING_LINKS.map((item) => (
-                      <Link key={item.href} href={item.href} className={styles.mobileSubLink}>
-                        {item.title}
-                      </Link>
-                    ))}
+                  <div id="mobile-services-accordion" className={styles.mobileAccordion}>
+                    {DIVISIONS.map((division) => {
+                      const isOpen = openDivision === division.key;
+                      return (
+                        <div key={division.key}>
+                          <button
+                            type="button"
+                            className={styles.mobileDivisionBtn}
+                            aria-expanded={isOpen}
+                            aria-controls={`mobile-division-${division.key}`}
+                            onClick={() => setOpenDivision(isOpen ? null : division.key)}
+                          >
+                            <span>
+                              <span className={styles.mobileDivisionTag}>{division.tag}</span>
+                              <span className={styles.mobileDivisionTitle}>{division.title}</span>
+                            </span>
+                            <ChevronDown
+                              size={18}
+                              aria-hidden="true"
+                              className={`${styles.chev} ${isOpen ? styles.chevOpen : ""}`}
+                            />
+                          </button>
+                          {isOpen && (
+                            <ul id={`mobile-division-${division.key}`} className={styles.mobileSubList}>
+                              {division.links.map((item) => (
+                                <li key={item.href}>
+                                  <Link href={item.href} className={styles.mobileSubLink}>
+                                    {item.title}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </li>
@@ -348,10 +346,10 @@ export function Header({ settings }: Props) {
           </nav>
 
           <div className={styles.mobileContactBox}>
-            <Link href="/contact-us#enquiry-form" className="btn btn-primary" style={{ width: "100%" }}>
+            <Link href="/contact-us#enquiry-form" className="btn btn-primary btn-lg" style={{ width: "100%" }}>
               Request a Consultation
             </Link>
-            <a href={telHref} className="btn btn-outline-navy" style={{ width: "100%" }}>
+            <a href={telHref} className="btn btn-outline-navy btn-lg" style={{ width: "100%" }}>
               <Phone size={16} aria-hidden="true" />
               Call {settings.phone}
             </a>

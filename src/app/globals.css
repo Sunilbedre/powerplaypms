@@ -1,61 +1,128 @@
+/* ==========================================================================
+   POWERPLAY — Global Design System
+   Single source of truth for typography, colour, spacing and components.
+   Component CSS must consume these tokens rather than redefine sizes.
+   ========================================================================== */
+
 :root {
-  /* Primary Brand Colors */
-  --color-navy: #052747;
-  --color-deep-navy: #032039;
-  --color-blue: #006a9e;
-  --color-teal: #008b98;
-  --color-orange: #ff9618;
-  --color-orange-hover: #e5820d;
+  /* ---- Colour: brand ---- */
+  --color-navy: #09263e;
+  --color-deep-navy: #061d30;
+  --color-teal: #007f85;
+  --color-teal-hover: #00666b;
+  --color-orange: #ff9d18;
+  --color-orange-hover: #ed8900;
 
-  /* Supporting Colors */
+  /* ---- Colour: text ---- */
+  --color-heading: #09263e;
+  --color-text: #111111; /* paragraph copy: near-black */
+  --color-secondary-text: #526174;
+  --color-on-dark: #d5e1ea; /* body copy on navy sections */
+  --color-on-dark-strong: #e2edf3; /* intro copy on gradient CTA */
+  --color-footer-text: #c4d2de;
+  /* Teal used for small text; darkens on tinted backgrounds to hold WCAG AA */
+  --color-teal-text: #007f85;
+
+  /* ---- Colour: surfaces ---- */
   --color-white: #ffffff;
-  --color-off-white: #f5f7f9;
-  --color-light-teal: #eaf5f6;
-  --color-dark-text: #172b3d;
-  --color-secondary-text: #5c6977;
-  --color-border: #dfe6eb;
+  --color-off-white: #f5f7fa;
+  --color-light-teal: #eaf5f5;
+  --color-border: #dfe6ec;
+  --color-card-dark: #10334d;
+  --color-card-dark-border: #24465d;
 
-  /* Brand Gradient */
-  --gradient-brand: linear-gradient(135deg, #032039 0%, #052747 55%, #008b98 100%);
+  /* ---- Gradient ---- */
+  --gradient-brand: linear-gradient(135deg, #061d30 0%, #09263e 55%, #007f85 100%);
 
-  /* Typography */
-  --font-heading: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* ---- Font families ---- */
+  --font-heading: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Layout Tokens */
-  --container-max: 1320px;
-  --container-px: 48px;
-  --section-py: 96px;
-  --card-p: 32px;
+  /* ---- Type scale (desktop) ---- */
+  --fs-hero: 54px;
+  --fs-h1: 42px;
+  --fs-h2: 32px;
+  --fs-h3: 24px;
+  --fs-card-division: 22px;
+  --fs-card-service: 20px;
+  --fs-card-industry: 20px;
+  --fs-card-feature: 18px;
+  --fs-body: 17px;
+  --fs-lead: 18px;
+  --fs-card-text: 15.5px;
+  --fs-cta-heading: 32px;
+
+  /* ---- Layout ---- */
+  --container-max: 1280px;
+  --container-px: 32px;
+  --section-py: 80px;
+  --section-py-compact: 56px;
+  --card-p: 28px;
   --grid-gap: 28px;
   --radius-sm: 6px;
-  --radius-md: 8px;
+  --radius-md: 10px;
   --radius-lg: 12px;
-  --btn-height: 52px;
+  --btn-height: 46px;
+  --btn-height-lg: 50px;
 
-  /* Shadows */
-  --shadow-xs: 0 1px 2px rgba(3, 32, 57, 0.05);
-  --shadow-sm: 0 4px 14px rgba(3, 32, 57, 0.06);
-  --shadow-md: 0 10px 30px rgba(3, 32, 57, 0.09);
-  --shadow-lg: 0 20px 44px rgba(3, 32, 57, 0.14);
+  /* ---- Shadows ---- */
+  --shadow-xs: 0 1px 2px rgba(6, 29, 48, 0.05);
+  --shadow-sm: 0 4px 14px rgba(6, 29, 48, 0.06);
+  --shadow-md: 0 10px 30px rgba(6, 29, 48, 0.09);
+  --shadow-lg: 0 20px 44px rgba(6, 29, 48, 0.14);
 
-  /* Transitions */
   --ease-corporate: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Large desktop */
+@media (min-width: 1600px) {
+  :root {
+    --container-max: 1360px;
+  }
+}
+
+/* Tablet */
 @media (max-width: 1024px) {
   :root {
-    --container-px: 32px;
+    --fs-hero: 42px;
+    --fs-h1: 36px;
+    --fs-h2: 28px;
+    --fs-h3: 22px;
+    --fs-card-division: 21px;
+    --fs-card-service: 19px;
+    --fs-card-industry: 19px;
+    --fs-card-feature: 18px;
+    --fs-body: 16px;
+    --fs-lead: 17px;
+    --fs-card-text: 15px;
+    --fs-cta-heading: 28px;
+
+    --container-px: 24px;
     --section-py: 64px;
-    --card-p: 28px;
+    --section-py-compact: 48px;
     --grid-gap: 24px;
   }
 }
 
-@media (max-width: 640px) {
+/* Mobile */
+@media (max-width: 767px) {
   :root {
+    --fs-hero: 32px;
+    --fs-h1: 28px;
+    --fs-h2: 25px;
+    --fs-h3: 20px;
+    --fs-card-division: 20px;
+    --fs-card-service: 18px;
+    --fs-card-industry: 18px;
+    --fs-card-feature: 17px;
+    --fs-body: 16px;
+    --fs-lead: 16px;
+    --fs-card-text: 15px;
+    --fs-cta-heading: 25px;
+
     --container-px: 20px;
     --section-py: 48px;
+    --section-py-compact: 40px;
     --card-p: 24px;
     --grid-gap: 20px;
   }
@@ -77,13 +144,14 @@ body {
   margin: 0;
   padding: 0;
   background-color: var(--color-white);
-  color: var(--color-dark-text);
+  color: var(--color-text);
   font-family: var(--font-body);
-  font-size: clamp(15px, 1.05vw, 16px);
+  font-size: var(--fs-body);
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
@@ -101,16 +169,16 @@ button,
 input,
 select,
 textarea {
-  font-family: inherit;
+  font-family: var(--font-body);
 }
 
-/* Visible Keyboard Focus for WCAG 2.2 AA */
+/* Visible keyboard focus for WCAG 2.2 AA */
 :focus-visible {
   outline: 2px solid var(--color-teal);
   outline-offset: 2px;
 }
 
-/* Skip Link */
+/* Skip link */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -127,7 +195,9 @@ textarea {
   left: 0;
 }
 
-/* Typography System */
+/* ==========================================================================
+   Typography
+   ========================================================================== */
 h1,
 h2,
 h3,
@@ -136,63 +206,85 @@ h5,
 h6 {
   font-family: var(--font-heading);
   margin: 0;
-  color: var(--color-navy);
-  letter-spacing: -0.015em;
+  color: var(--color-heading);
 }
 
 .h1-hero {
-  font-size: clamp(36px, 4.4vw, 64px);
+  font-size: var(--fs-hero);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.12;
+  letter-spacing: -0.028em; /* -1.8px at 64px */
   color: var(--color-white);
 }
 
 .h1-inner {
-  font-size: clamp(32px, 3.4vw, 48px);
-  font-weight: 750;
+  font-size: var(--fs-h1);
+  font-weight: 800;
   line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--color-white);
 }
 
 .h2-section {
-  font-size: clamp(28px, 2.8vw, 40px);
+  font-size: var(--fs-h2);
   font-weight: 750;
   line-height: 1.2;
+  letter-spacing: -0.02em; /* -0.8px at 40px */
 }
 
 .h3-sub {
-  font-size: clamp(22px, 1.8vw, 26px);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.h-division {
+  font-size: var(--fs-card-division);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.h-service {
+  font-size: var(--fs-card-service);
   font-weight: 700;
   line-height: 1.3;
 }
 
-.h4-card {
-  font-size: clamp(18px, 1.4vw, 20px);
-  font-weight: 650;
+.h-industry {
+  font-size: var(--fs-card-industry);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.h-feature {
+  font-size: var(--fs-card-feature);
+  font-weight: 700;
   line-height: 1.35;
 }
 
 .lead-p {
-  font-size: clamp(16px, 1.25vw, 18px);
+  font-size: var(--fs-lead);
   font-weight: 400;
-  line-height: 1.65;
-  color: var(--color-secondary-text);
+  line-height: 1.7;
+  color: var(--color-text);
   margin: 0;
 }
 
 .body-p {
-  font-size: clamp(15px, 1.05vw, 16px);
+  font-size: var(--fs-body);
   font-weight: 400;
-  line-height: 1.7;
-  color: var(--color-dark-text);
+  line-height: 1.75;
+  color: var(--color-text);
   margin: 0;
 }
 
 .card-p {
-  font-size: 15px;
-  font-weight: 400;
+  font-size: var(--fs-card-text);
+  font-weight: 450;
   line-height: 1.65;
-  color: var(--color-secondary-text);
+  color: var(--color-text);
   margin: 0;
 }
 
@@ -200,13 +292,13 @@ h6 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.5;
-  letter-spacing: 0.1em;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: var(--color-teal);
+  color: var(--color-teal-text);
   margin-bottom: 12px;
 }
 
@@ -214,10 +306,49 @@ h6 {
   color: var(--color-orange);
 }
 
-/* Container & Sections */
+/* Section heading block: heading → 16px → intro → 32px */
+.section-head {
+  margin-bottom: 32px;
+}
+
+.section-head .h2-section {
+  margin-bottom: 16px;
+}
+
+.section-head .lead-p {
+  max-width: 720px;
+}
+
+.section-head--split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-teal-text);
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.text-link:hover {
+  color: var(--color-navy);
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
 .container {
   width: 100%;
-  max-width: calc(var(--container-max) + (var(--container-px) * 2));
+  max-width: var(--container-max);
   margin-left: auto;
   margin-right: auto;
   padding-left: var(--container-px);
@@ -228,6 +359,11 @@ h6 {
   padding-top: var(--section-py);
   padding-bottom: var(--section-py);
   position: relative;
+}
+
+.section-compact {
+  padding-top: var(--section-py-compact);
+  padding-bottom: var(--section-py-compact);
 }
 
 .section-white {
@@ -242,14 +378,14 @@ h6 {
   background-color: var(--color-light-teal);
 }
 
-.section-navy {
-  background-color: var(--color-navy);
-  color: var(--color-white);
+/* Small teal text needs the darker teal on tinted backgrounds for AA contrast */
+.section-offwhite,
+.section-light-teal {
+  --color-teal-text: var(--color-teal-hover);
 }
 
-.section-navy h2,
-.section-navy h3,
-.section-navy h4 {
+.section-navy {
+  background-color: var(--color-navy);
   color: var(--color-white);
 }
 
@@ -258,30 +394,110 @@ h6 {
   color: var(--color-white);
 }
 
+/* Dark surfaces: headings white, copy light, no opacity tricks */
+.section-navy h2,
+.section-navy h3,
+.section-navy h4,
 .section-gradient h2,
 .section-gradient h3,
 .section-gradient h4 {
   color: var(--color-white);
 }
 
-/* Buttons */
+.section-navy .lead-p,
+.section-navy .body-p,
+.section-navy .card-p {
+  color: var(--color-on-dark);
+}
+
+.section-gradient .lead-p {
+  color: var(--color-on-dark-strong);
+}
+
+/* Final CTA band */
+.cta-band {
+  padding-top: 64px;
+  padding-bottom: 64px;
+  overflow: hidden;
+}
+
+.cta-band__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.cta-band__copy {
+  max-width: 720px;
+}
+
+.cta-band__heading {
+  font-size: var(--fs-cta-heading);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  white-space: pre-line;
+}
+
+.cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+@media (max-width: 767px) {
+  .cta-band {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .cta-band__actions {
+    width: 100%;
+  }
+  .cta-band__actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   min-height: var(--btn-height);
-  padding: 0 26px;
+  padding: 0 24px;
   border-radius: var(--radius-sm);
-  font-family: var(--font-heading);
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: 15px;
   font-weight: 650;
   line-height: 1.4;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.22s var(--ease-corporate), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.22s var(--ease-corporate), background-color 0.22s ease, border-color 0.22s ease,
+    box-shadow 0.22s ease, color 0.22s ease;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.btn-lg {
+  min-height: var(--btn-height-lg);
+  padding: 0 28px;
+}
+
+/* Long labels (e.g. "Enquire for <sector>") wrap instead of overflowing on phones */
+@media (max-width: 767px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+  }
 }
 
 .btn:hover {
@@ -295,12 +511,12 @@ h6 {
 .btn-primary {
   background-color: var(--color-orange);
   color: var(--color-deep-navy);
-  box-shadow: 0 4px 14px rgba(255, 150, 24, 0.24);
+  box-shadow: 0 4px 14px rgba(255, 157, 24, 0.26);
 }
 
 .btn-primary:hover {
   background-color: var(--color-orange-hover);
-  box-shadow: 0 6px 20px rgba(255, 150, 24, 0.34);
+  box-shadow: 0 6px 20px rgba(255, 157, 24, 0.36);
 }
 
 .btn-secondary-teal {
@@ -309,7 +525,7 @@ h6 {
 }
 
 .btn-secondary-teal:hover {
-  background-color: #007783;
+  background-color: var(--color-teal-hover);
 }
 
 .btn-navy {
@@ -322,13 +538,13 @@ h6 {
 }
 
 .btn-outline-light {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.48);
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.7);
   color: var(--color-white);
 }
 
 .btn-outline-light:hover {
-  background-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.12);
   border-color: var(--color-white);
 }
 
@@ -343,14 +559,17 @@ h6 {
   color: var(--color-white);
 }
 
-/* Cards */
+/* ==========================================================================
+   Cards
+   ========================================================================== */
 .card {
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition: transform 0.28s var(--ease-corporate), box-shadow 0.28s var(--ease-corporate), border-color 0.28s ease;
+  transition: transform 0.28s var(--ease-corporate), box-shadow 0.28s var(--ease-corporate),
+    border-color 0.28s ease;
 }
 
 .card:hover {
@@ -373,7 +592,47 @@ h6 {
   transform: scale(1.04);
 }
 
-/* Subtle Animations & Reduced Motion */
+/* Static content card (no hover lift) with padding */
+.panel {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--card-p);
+}
+
+.panel--accent {
+  border-top: 3px solid var(--color-teal);
+}
+
+/* Check list used on division cards, service pages, leadership credentials */
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.check-list svg {
+  color: var(--color-teal);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
 @keyframes fadeUpSoft {
   from {
     opacity: 0;
@@ -402,7 +661,9 @@ h6 {
   }
 }
 
-/* Responsive Grids */
+/* ==========================================================================
+   Grids
+   ========================================================================== */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -422,15 +683,13 @@ h6 {
 }
 
 @media (max-width: 1024px) {
-  .grid-3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .grid-3,
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .grid-2,
   .grid-3,
   .grid-4 {
@@ -438,7 +697,9 @@ h6 {
   }
 }
 
-/* Form Elements */
+/* ==========================================================================
+   Forms
+   ========================================================================== */
 .form-field {
   display: flex;
   flex-direction: column;
@@ -446,10 +707,11 @@ h6 {
 }
 
 .form-label {
-  font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--color-navy);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-heading);
 }
 
 .form-input,
@@ -457,13 +719,20 @@ h6 {
 .form-textarea {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid var(--color-border);
+  border: 1px solid #c3cfd9;
   border-radius: var(--radius-sm);
   background-color: var(--color-white);
-  color: var(--color-dark-text);
-  font-size: 15px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
   line-height: 1.5;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #647487;
 }
 
 .form-input:focus,
@@ -471,5 +740,17 @@ h6 {
 .form-textarea:focus {
   outline: none;
   border-color: var(--color-teal);
-  box-shadow: 0 0 0 3px rgba(0, 139, 152, 0.14);
+  box-shadow: 0 0 0 3px rgba(0, 127, 133, 0.18);
+}
+
+.form-error {
+  color: #b42318;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.form-help {
+  font-size: 14px;
+  color: var(--color-secondary-text);
 }

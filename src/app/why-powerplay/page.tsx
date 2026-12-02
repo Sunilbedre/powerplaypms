@@ -8,6 +8,7 @@ import { BuildingOutlineGraphic } from "@/components/BuildingOutlineGraphic";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import homeStyles from "./../home.module.css";
+import styles from "./../inner.module.css";
 
 export const dynamic = "force-dynamic";
 
@@ -58,55 +59,20 @@ export default async function WhyPowerplayPage() {
       {/* 10 Differentiators */}
       <section className="section section-white">
         <div className="container">
-          <div style={{ maxWidth: "700px", marginBottom: "40px" }}>
+          <div className="section-head">
             <div className="eyebrow">OUR DIFFERENTIATORS</div>
             <h2 className="h2-section">Accountability Across Every Service Line</h2>
           </div>
 
           <div className="grid-2">
             {why.differentiators.map((diff, idx) => (
-              <div
-                key={diff.title}
-                className="card"
-                style={{
-                  padding: "26px 28px",
-                  display: "flex",
-                  alignItems: "flex-start",
-                  gap: "16px",
-                }}
-              >
-                <div
-                  style={{
-                    width: "36px",
-                    height: "36px",
-                    borderRadius: "8px",
-                    backgroundColor: "var(--color-light-teal)",
-                    color: "var(--color-teal)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                    marginTop: "2px",
-                  }}
-                >
-                  <CheckCircle2 size={20} />
+              <div key={diff.title} className={`card ${styles.diffCard}`}>
+                <div className={styles.diffIcon}>
+                  <CheckCircle2 size={22} aria-hidden="true" />
                 </div>
                 <div>
-                  <div
-                    style={{
-                      fontFamily: "var(--font-heading)",
-                      fontSize: "11.5px",
-                      fontWeight: 700,
-                      color: "var(--color-orange)",
-                      letterSpacing: "0.08em",
-                      marginBottom: "4px",
-                    }}
-                  >
-                    {String(idx + 1).padStart(2, "0")}
-                  </div>
-                  <h3 className="h4-card" style={{ marginBottom: "6px", textTransform: "capitalize" }}>
-                    {diff.title}
-                  </h3>
+                  <div className={styles.diffNum}>{String(idx + 1).padStart(2, "0")}</div>
+                  <h3 className="h-feature">{diff.title}</h3>
                   <p className="card-p">{diff.description}</p>
                 </div>
               </div>
@@ -119,30 +85,13 @@ export default async function WhyPowerplayPage() {
       <section className="section section-navy" style={{ overflow: "hidden" }}>
         <BuildingOutlineGraphic opacity={0.07} variant="light" position="right" />
         <div className="container" style={{ position: "relative", zIndex: 2 }}>
-          <div style={{ maxWidth: "820px" }}>
+          <div className={styles.whyIntro}>
             <div className="eyebrow eyebrow-light">ACCOUNTABLE PARTNERSHIP</div>
-            <h2 className="h2-section" style={{ marginBottom: "18px" }}>
+            <h2 className="h2-section" style={{ marginBottom: "16px" }}>
               {why.commitmentHeading}
             </h2>
-            <p className="lead-p" style={{ color: "#DCE8EF", marginBottom: "24px" }}>
-              {why.commitmentCopy}
-            </p>
-            <blockquote
-              style={{
-                margin: 0,
-                padding: "20px 24px",
-                borderLeft: "4px solid var(--color-orange)",
-                background: "rgba(255,255,255,0.06)",
-                borderRadius: "0 var(--radius-md) var(--radius-md) 0",
-                fontFamily: "var(--font-heading)",
-                fontSize: "20px",
-                fontWeight: 700,
-                color: "#FFFFFF",
-                lineHeight: 1.45,
-              }}
-            >
-              {why.closingStatement}
-            </blockquote>
+            <p className="lead-p">{why.commitmentCopy}</p>
+            <blockquote className={styles.quote}>{why.closingStatement}</blockquote>
           </div>
         </div>
       </section>
@@ -150,24 +99,18 @@ export default async function WhyPowerplayPage() {
       {/* 6-Step Operating Methodology */}
       <section className="section section-offwhite">
         <div className="container">
-          <div style={{ maxWidth: "740px", marginBottom: "40px" }}>
+          <div className="section-head">
             <div className="eyebrow">{home.methodologyEyebrow}</div>
-            <h2 className="h2-section" style={{ marginBottom: "10px" }}>
-              {home.methodologyHeading}
-            </h2>
-            <p className="card-p">{home.methodologyNote}</p>
+            <h2 className="h2-section">{home.methodologyHeading}</h2>
+            <p className="lead-p">{home.methodologyNote}</p>
           </div>
 
           <div className={homeStyles.methodGrid}>
             {home.methodologySteps.map((st) => (
               <div key={st.step} className={homeStyles.methodStep}>
-                <div className={homeStyles.methodStepNum}>{st.step} —</div>
-                <h3 className="h4-card" style={{ marginBottom: "8px" }}>
-                  {st.title}
-                </h3>
-                <p className="card-p" style={{ fontSize: "14px", lineHeight: 1.6 }}>
-                  {st.description}
-                </p>
+                <div className={homeStyles.methodStepNum}>{st.step}</div>
+                <h3 className={homeStyles.methodStepTitle}>{st.title}</h3>
+                <p className={homeStyles.methodStepText}>{st.description}</p>
               </div>
             ))}
           </div>

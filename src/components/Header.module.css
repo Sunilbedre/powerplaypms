@@ -1,4 +1,8 @@
+/* Header geometry (tokens used by mega menu offset):
+   top bar 38px + main nav 80px = 118px (mobile: 38px + 72px = 110px) */
 .headerWrapper {
+  --topbar-h: 38px;
+  --nav-h: 80px;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -8,7 +12,7 @@
 }
 
 .headerScrolled {
-  box-shadow: 0 6px 24px rgba(3, 32, 57, 0.09);
+  box-shadow: 0 6px 24px rgba(6, 29, 48, 0.1);
 }
 
 /* Top Information Bar */
@@ -16,8 +20,8 @@
   background-color: var(--color-deep-navy);
   color: var(--color-white);
   font-size: 13px;
+  font-weight: 500;
   line-height: 1.4;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .topBarInner {
@@ -25,28 +29,25 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 38px;
-  padding-top: 6px;
-  padding-bottom: 6px;
+  min-height: var(--topbar-h);
 }
 
 .topBarLeft {
-  color: #dfe6eb;
+  color: var(--color-on-dark);
   font-weight: 500;
-  letter-spacing: 0.01em;
 }
 
 .topBarRight {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 
 .topBarLink {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   color: var(--color-white);
   font-weight: 500;
   transition: color 0.2s ease;
@@ -59,8 +60,7 @@
 /* Main Navigation */
 .navBar {
   background-color: var(--color-white);
-  border-bottom: 1px solid var(--color-border);
-  transition: padding 0.25s ease;
+  box-shadow: 0 1px 0 var(--color-border);
 }
 
 .navInner {
@@ -68,12 +68,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  height: 80px;
-  transition: height 0.25s ease;
-}
-
-.headerScrolled .navInner {
-  height: 68px;
+  height: var(--nav-h);
 }
 
 .logoLink {
@@ -82,44 +77,28 @@
   flex-shrink: 0;
 }
 
-.logoImg {
-  height: 52px;
-  width: auto;
-  transition: height 0.25s ease;
-}
-
-.headerScrolled .logoImg {
-  height: 44px;
-}
-
 .logoScale {
   transform-origin: left center;
-  transition: transform 0.25s ease;
-}
-
-@media (max-width: 480px) {
-  .logoScale {
-    transform: scale(0.84);
-  }
 }
 
 .desktopNav {
   display: flex;
   align-items: center;
-  gap: 26px;
+  align-self: stretch;
+  gap: clamp(20px, 2.1vw, 30px);
 }
 
 .navLink {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-family: var(--font-heading);
-  font-size: 14px;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.4;
   color: var(--color-navy);
-  padding: 10px 2px;
+  padding: 10px 0;
   background: none;
   border: none;
   cursor: pointer;
@@ -150,66 +129,69 @@
   flex-shrink: 0;
 }
 
-.ctaBtn {
-  min-height: 44px !important;
-  padding: 0 20px !important;
+.navActions .ctaBtn {
+  min-height: 46px;
+  padding: 0 22px;
+  font-weight: 700;
 }
 
-/* Mega Menu */
+/* Mega Menu — the wrapper spans the full nav height so the pointer never
+   leaves it while travelling from the trigger to the panel. */
 .megaWrapper {
   position: relative;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
 }
 
 .megaMenu {
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  top: 118px;
-  width: min(920px, calc(100vw - 48px));
+  top: calc(var(--topbar-h) + var(--nav-h));
+  width: min(1000px, calc(100vw - 48px));
+  max-height: calc(100dvh - var(--topbar-h) - var(--nav-h) - 16px);
+  overflow-y: auto;
   background: var(--color-white);
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-teal);
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  padding: 28px 32px;
+  box-shadow: 0 24px 56px rgba(6, 29, 48, 0.16), 0 6px 16px rgba(6, 29, 48, 0.08);
+  padding: 32px;
   z-index: 1050;
-}
-
-.headerScrolled .megaMenu {
-  top: 106px;
 }
 
 .megaGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  column-gap: 40px;
+  row-gap: 32px;
 }
 
 .megaColHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 12px;
   border-bottom: 1px solid var(--color-border);
 }
 
 .megaDivisionTag {
-  font-family: var(--font-heading);
-  font-size: 11px;
+  display: block;
+  font-family: var(--font-body);
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-teal);
-  display: block;
-  margin-bottom: 3px;
+  letter-spacing: 1.2px;
+  line-height: 1.4;
+  color: var(--color-teal-text);
+  margin-bottom: 4px;
 }
 
 .megaDivisionTitle {
   font-family: var(--font-heading);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--color-navy);
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.25;
+  color: var(--color-heading);
 }
 
 .megaList {
@@ -218,52 +200,50 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
 }
 
 .megaItemLink {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
+  gap: 16px;
+  padding: 14px 12px;
   border-radius: var(--radius-sm);
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease;
 }
 
-.megaItemLink:hover {
+.megaItemLink:hover,
+.megaItemLink:focus-visible {
   background-color: var(--color-light-teal);
+}
+
+.megaItemText {
+  min-width: 0;
 }
 
 .megaItemTitle {
   display: block;
-  font-family: var(--font-heading);
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: 16px;
   font-weight: 650;
-  color: var(--color-navy);
+  line-height: 1.35;
+  color: var(--color-heading);
 }
 
 .megaItemDesc {
   display: block;
-  font-size: 12.5px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
   color: var(--color-secondary-text);
-  line-height: 1.45;
   margin-top: 2px;
 }
 
-.megaAllLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 700;
+.megaArrow {
+  flex-shrink: 0;
   color: var(--color-teal);
-}
-
-.megaAllLink:hover {
-  color: var(--color-navy);
 }
 
 /* Mobile Toggle & Drawer */
@@ -271,8 +251,8 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
   background: var(--color-white);
@@ -284,18 +264,15 @@
   background: var(--color-white);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
-  max-height: calc(100vh - 106px);
+  max-height: calc(100dvh - var(--topbar-h) - var(--nav-h));
   overflow-y: auto;
-  padding: 20px var(--container-px) 28px;
+  padding: 12px var(--container-px) 28px;
 }
 
 .mobileNavList {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
 }
 
 .mobileNavLink {
@@ -303,58 +280,104 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  min-height: 52px;
   padding: 12px 4px;
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 650;
+  line-height: 1.4;
   color: var(--color-navy);
   border: none;
-  border-bottom: 1px solid var(--color-off-white);
+  border-bottom: 1px solid var(--color-border);
   background: none;
   text-align: left;
   cursor: pointer;
 }
 
-.mobileSubGroup {
-  padding: 10px 0 12px 12px;
-  border-left: 2px solid var(--color-teal);
-  margin: 4px 0 10px;
+.mobileNavLinkActive {
+  color: var(--color-teal);
 }
 
-.mobileSubHeading {
-  font-family: var(--font-heading);
+.chev {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.chevOpen {
+  transform: rotate(180deg);
+}
+
+/* Accordion panel for Our Services */
+.mobileAccordion {
+  background: var(--color-off-white);
+  border-bottom: 1px solid var(--color-border);
+  padding: 4px 0 8px;
+}
+
+.mobileDivisionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobileDivisionTag {
+  display: block;
+  font-family: var(--font-body);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-teal);
-  margin: 10px 0 6px;
+  letter-spacing: 1.2px;
+  line-height: 1.4;
+  color: var(--color-teal-hover);
+}
+
+.mobileDivisionTitle {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.3;
+  color: var(--color-heading);
+}
+
+.mobileSubList {
+  list-style: none;
+  margin: 0 16px 8px;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--color-teal);
 }
 
 .mobileSubLink {
   display: block;
-  padding: 7px 0;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--color-dark-text);
+  padding: 11px 8px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.4;
+  color: var(--color-heading);
+  border-radius: var(--radius-sm);
+}
+
+.mobileSubLink:hover {
+  background: var(--color-light-teal);
 }
 
 .mobileContactBox {
   margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-@media (max-width: 1120px) {
-  .desktopNav {
-    gap: 16px;
-  }
-}
-
-@media (max-width: 980px) {
+@media (max-width: 1260px) {
   .desktopNav,
   .navActions {
     display: none;
@@ -364,7 +387,10 @@
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 767px) {
+  .headerWrapper {
+    --nav-h: 72px;
+  }
   .topBarLeft {
     display: none;
   }
@@ -372,13 +398,27 @@
     justify-content: center;
   }
   .topBarRight {
-    gap: 14px;
-    font-size: 12.5px;
+    gap: 8px 18px;
+    justify-content: center;
   }
+}
+
+/* `zoom` (not transform) so the logo's layout box shrinks with it and the
+   menu button is never pushed off-screen on narrow phones. */
+@media (max-width: 480px) {
   .navInner {
-    height: 70px;
+    gap: 12px;
   }
-  .logoImg {
-    height: 40px;
+  .logoScale {
+    zoom: 0.84;
+  }
+  .mobileMenuBtn {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .logoScale {
+    zoom: 0.72;
   }
 }
