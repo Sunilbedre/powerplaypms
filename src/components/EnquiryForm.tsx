@@ -31,12 +31,16 @@ interface Props {
   defaultService?: string;
   heading?: string;
   compact?: boolean;
+  inModal?: boolean;
+  formId?: string;
 }
 
 export function EnquiryForm({
   defaultService = "",
   heading = "Tell Us About Your Requirements",
   compact = false,
+  inModal = false,
+  formId = "enquiry-form",
 }: Props) {
   const pathname = usePathname();
   const [fullName, setFullName] = useState("");
@@ -169,15 +173,15 @@ export function EnquiryForm({
 
   return (
     <form
-      id="enquiry-form"
+      id={formId}
       onSubmit={handleSubmit}
       noValidate
       style={{
         backgroundColor: "var(--color-white)",
-        border: "1px solid var(--color-border)",
-        borderRadius: "var(--radius-lg)",
-        padding: compact ? "28px" : "36px",
-        boxShadow: "var(--shadow-sm)",
+        border: inModal ? "none" : "1px solid var(--color-border)",
+        borderRadius: inModal ? "var(--radius-md)" : "var(--radius-lg)",
+        padding: compact ? (inModal ? "20px" : "28px") : "36px",
+        boxShadow: inModal ? "none" : "var(--shadow-sm)",
       }}
     >
       <h2 className="h3-sub" style={{ marginBottom: "8px" }}>
