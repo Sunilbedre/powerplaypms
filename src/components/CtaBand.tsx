@@ -21,7 +21,7 @@ export function CtaBand({
   const telHref = `tel:${phone.replace(/[^+\d]/g, "")}`;
 
   return (
-    <section className="section section-gradient" style={{ overflow: "hidden" }}>
+    <section className="section section-gradient section-compact" style={{ overflow: "hidden" }}>
       <BuildingOutlineGraphic opacity={0.08} variant="light" position="right" />
       <div className="container" style={{ position: "relative", zIndex: 2 }}>
         <div
@@ -34,12 +34,10 @@ export function CtaBand({
           }}
         >
           <div style={{ maxWidth: "700px" }}>
-            <h2 className="h2-section" style={{ whiteSpace: "pre-line", marginBottom: "16px" }}>
+            <h2 className="cta-band-heading" style={{ whiteSpace: "pre-line" }}>
               {heading}
             </h2>
-            <p className="lead-p" style={{ color: "#DCE8EF" }}>
-              {description}
-            </p>
+            <p className="lead-p text-on-dark-muted">{description}</p>
           </div>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>

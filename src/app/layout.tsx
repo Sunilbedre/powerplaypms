@@ -3,7 +3,8 @@ import { Inter, Manrope } from "next/font/google";
 import { getSiteSettings } from "@/lib/db";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { FloatingActions } from "@/components/FloatingActions";
+import { EnquiryModalProvider } from "@/components/EnquiryModal";
+import { SiteChrome } from "@/components/SiteChrome";
 import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
 
@@ -11,15 +12,17 @@ const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.powerplaypfs.in"),
@@ -87,10 +90,12 @@ export default async function RootLayout({
           Skip to main content
         </a>
         <JsonLd data={orgSchema} />
-        <Header settings={settings} />
-        <main id="main-content">{children}</main>
-        <Footer settings={settings} />
-        <FloatingActions settings={settings} />
+        <EnquiryModalProvider>
+          <Header settings={settings} />
+          <main id="main-content">{children}</main>
+          <Footer settings={settings} />
+          <SiteChrome settings={settings} />
+        </EnquiryModalProvider>
       </body>
     </html>
   );

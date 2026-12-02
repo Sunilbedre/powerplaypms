@@ -25,18 +25,7 @@ export function PageBanner({
   breadcrumbs,
 }: Props) {
   return (
-    <section
-      style={{
-        position: "relative",
-        minHeight: "340px",
-        display: "flex",
-        alignItems: "center",
-        overflow: "hidden",
-        backgroundColor: "var(--color-deep-navy)",
-        paddingTop: "56px",
-        paddingBottom: "56px",
-      }}
-    >
+    <section className="page-banner">
       <Image
         src={imageUrl}
         alt={title}
@@ -45,41 +34,21 @@ export function PageBanner({
         sizes="100vw"
         style={{ objectFit: "cover", objectPosition: "center" }}
       />
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "linear-gradient(105deg, rgba(3, 32, 57, 0.94) 0%, rgba(5, 39, 71, 0.86) 58%, rgba(0, 139, 152, 0.52) 100%)",
-        }}
-      />
+      <div className="page-banner-overlay" aria-hidden="true" />
       <BuildingOutlineGraphic opacity={0.075} variant="light" position="right" />
 
       <div className="container" style={{ position: "relative", zIndex: 2 }}>
-        <nav aria-label="Breadcrumb" style={{ marginBottom: "18px" }}>
-          <ol
-            style={{
-              display: "flex",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: "8px",
-              listStyle: "none",
-              margin: 0,
-              padding: 0,
-              fontSize: "13px",
-              color: "#D0DBE4",
-            }}
-          >
+        <nav aria-label="Breadcrumb">
+          <ol className="breadcrumb-list">
             {breadcrumbs.map((bc, idx) => (
               <li key={bc.label} style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
-                {idx > 0 && <ChevronRight size={14} color="#008B98" aria-hidden="true" />}
+                {idx > 0 && <ChevronRight size={16} color="var(--color-teal)" aria-hidden="true" />}
                 {bc.href ? (
-                  <Link href={bc.href} style={{ color: "#EAF5F6", fontWeight: 500 }}>
+                  <Link href={bc.href} className="breadcrumb-link">
                     {bc.label}
                   </Link>
                 ) : (
-                  <span style={{ color: "#FF9618", fontWeight: 600 }} aria-current="page">
+                  <span className="breadcrumb-current" aria-current="page">
                     {bc.label}
                   </span>
                 )}
@@ -90,7 +59,7 @@ export function PageBanner({
 
         {eyebrow && <div className="eyebrow eyebrow-light">{eyebrow}</div>}
 
-        <h1 className="h1-inner" style={{ maxWidth: "820px", whiteSpace: "pre-line" }}>
+        <h1 className="h1-inner" style={{ whiteSpace: "pre-line" }}>
           {title}
         </h1>
 
@@ -98,9 +67,9 @@ export function PageBanner({
           <p
             className="lead-p"
             style={{
-              color: "#E2ECF2",
-              marginTop: "16px",
-              maxWidth: "700px",
+              color: "var(--color-on-dark-muted)",
+              marginTop: "12px",
+              maxWidth: "540px",
             }}
           >
             {subtitle}

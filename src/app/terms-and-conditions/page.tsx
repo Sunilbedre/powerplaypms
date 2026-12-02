@@ -4,7 +4,7 @@ import { getPageSeo, getSiteSettings, getTermsContent } from "@/lib/db";
 import { PageBanner } from "@/components/PageBanner";
 import { JsonLd } from "@/components/JsonLd";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getPageSeo("/terms-and-conditions");

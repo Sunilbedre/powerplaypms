@@ -1,5 +1,7 @@
 import fs from "fs";
 import path from "path";
+import { cache } from "react";
+import { revalidateTag, unstable_cache } from "next/cache";
 import initSqlJs, { type Database } from "sql.js";
 import {
   DEFAULT_ABOUT_CONTENT,
@@ -30,6 +32,15 @@ import type {
 const DATA_DIR = path.join(process.cwd(), "data");
 const DB_PATH = path.join(DATA_DIR, "powerplay.sqlite");
 const WASM_PATH = path.join(process.cwd(), "node_modules/sql.js/dist/sql-wasm.wasm");
+const CMS_REVALIDATE_SECONDS = 60;
+
+function bustCmsCache() {
+  try {
+    revalidateTag("cms");
+  } catch {
+    // No-op outside a Next.js server request (e.g. one-off scripts).
+  }
+}
 
 let dbInstance: Database | null = null;
 let initPromise: Promise<Database> | null = null;
@@ -252,7 +263,7 @@ function queryAll<T>(db: Database, sql: string, params: (string | number)[] = []
   return rows;
 }
 
-export async function getSiteSettings(): Promise<SiteSettings> {
+async function loadSiteSettings(): Promise<SiteSettings> {
   const db = await getDb();
   const row = querySingle<{ value: string }>(db, "SELECT value FROM site_settings WHERE key = 'settings'");
   if (!row) return DEFAULT_SITE_SETTINGS;
@@ -263,6 +274,13 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   }
 }
 
+const getSiteSettingsCached = unstable_cache(loadSiteSettings, ["site-settings"], {
+  revalidate: CMS_REVALIDATE_SECONDS,
+  tags: ["cms"],
+});
+
+export const getSiteSettings = cache(getSiteSettingsCached);
+
 export async function updateSiteSettings(settings: SiteSettings): Promise<SiteSettings> {
   const db = await getDb();
   const now = new Date().toISOString();
@@ -271,10 +289,11 @@ export async function updateSiteSettings(settings: SiteSettings): Promise<SiteSe
     [JSON.stringify(settings), now]
   );
   persistDb(db);
+  bustCmsCache();
   return settings;
 }
 
-export async function getCmsSection<T>(id: "homepage" | "about" | "leadership" | "why" | "privacy" | "terms"): Promise<T> {
+async function loadCmsSection<T>(id: "homepage" | "about" | "leadership" | "why" | "privacy" | "terms"): Promise<T> {
   const db = await getDb();
   const row = querySingle<{ data_json: string }>(db, "SELECT data_json FROM cms_sections WHERE id = ?", [id]);
   if (row) {
@@ -294,6 +313,14 @@ export async function getCmsSection<T>(id: "homepage" | "about" | "leadership" |
   };
   return map[id] as T;
 }
+
+export const getCmsSection = cache(async <T,>(id: "homepage" | "about" | "leadership" | "why" | "privacy" | "terms") => {
+  const loader = unstable_cache(() => loadCmsSection<T>(id), ["cms-section", id], {
+    revalidate: CMS_REVALIDATE_SECONDS,
+    tags: ["cms"],
+  });
+  return loader();
+});
 
 export async function getHomepageContent(): Promise<HomepageContent> {
   return getCmsSection<HomepageContent>("homepage");
@@ -323,6 +350,7 @@ export async function updateCmsSection(id: string, data: unknown): Promise<void>
     now,
   ]);
   persistDb(db);
+  bustCmsCache();
 }
 
 interface RawServiceRow {
@@ -359,17 +387,32 @@ function mapServiceRow(row: RawServiceRow): ServiceRecord {
   };
 }
 
-export async function getServices(): Promise<ServiceRecord[]> {
+async function loadServices(): Promise<ServiceRecord[]> {
   const db = await getDb();
   const rows = queryAll<RawServiceRow>(db, "SELECT * FROM services ORDER BY sort_order ASC");
   return rows.map(mapServiceRow);
 }
 
-export async function getServiceBySlug(slug: string): Promise<ServiceRecord | null> {
+const getServicesCached = unstable_cache(loadServices, ["services-all"], {
+  revalidate: CMS_REVALIDATE_SECONDS,
+  tags: ["cms"],
+});
+
+export const getServices = cache(getServicesCached);
+
+async function loadServiceBySlug(slug: string): Promise<ServiceRecord | null> {
   const db = await getDb();
   const row = querySingle<RawServiceRow>(db, "SELECT * FROM services WHERE slug = ?", [slug]);
   return row ? mapServiceRow(row) : null;
 }
+
+export const getServiceBySlug = cache(async (slug: string) => {
+  const loader = unstable_cache(() => loadServiceBySlug(slug), ["service", slug], {
+    revalidate: CMS_REVALIDATE_SECONDS,
+    tags: ["cms"],
+  });
+  return loader();
+});
 
 export async function updateService(service: ServiceRecord): Promise<void> {
   const db = await getDb();
@@ -397,6 +440,7 @@ export async function updateService(service: ServiceRecord): Promise<void> {
     ]
   );
   persistDb(db);
+  bustCmsCache();
 }
 
 interface RawIndustryRow {
@@ -409,7 +453,7 @@ interface RawIndustryRow {
   sort_order: number;
 }
 
-export async function getIndustries(): Promise<IndustryRecord[]> {
+async function loadIndustries(): Promise<IndustryRecord[]> {
   const db = await getDb();
   const rows = queryAll<RawIndustryRow>(db, "SELECT * FROM industries ORDER BY sort_order ASC");
   return rows.map((r) => ({
@@ -422,6 +466,13 @@ export async function getIndustries(): Promise<IndustryRecord[]> {
     sortOrder: r.sort_order,
   }));
 }
+
+const getIndustriesCached = unstable_cache(loadIndustries, ["industries-all"], {
+  revalidate: CMS_REVALIDATE_SECONDS,
+  tags: ["cms"],
+});
+
+export const getIndustries = cache(getIndustriesCached);
 
 export async function updateIndustry(ind: IndustryRecord): Promise<void> {
   const db = await getDb();
@@ -442,9 +493,10 @@ export async function updateIndustry(ind: IndustryRecord): Promise<void> {
     ]
   );
   persistDb(db);
+  bustCmsCache();
 }
 
-export async function getAllPageSeo(): Promise<PageSeoRecord[]> {
+async function loadAllPageSeo(): Promise<PageSeoRecord[]> {
   const db = await getDb();
   const rows = queryAll<{
     path: string;
@@ -462,7 +514,14 @@ export async function getAllPageSeo(): Promise<PageSeoRecord[]> {
   }));
 }
 
-export async function getPageSeo(pagePath: string): Promise<PageSeoRecord | null> {
+const getAllPageSeoCached = unstable_cache(loadAllPageSeo, ["page-seo-all"], {
+  revalidate: CMS_REVALIDATE_SECONDS,
+  tags: ["cms"],
+});
+
+export const getAllPageSeo = cache(getAllPageSeoCached);
+
+async function loadPageSeo(pagePath: string): Promise<PageSeoRecord | null> {
   const db = await getDb();
   const r = querySingle<{
     path: string;
@@ -482,6 +541,14 @@ export async function getPageSeo(pagePath: string): Promise<PageSeoRecord | null
     : null;
 }
 
+export const getPageSeo = cache(async (pagePath: string) => {
+  const loader = unstable_cache(() => loadPageSeo(pagePath), ["page-seo", pagePath], {
+    revalidate: CMS_REVALIDATE_SECONDS,
+    tags: ["cms"],
+  });
+  return loader();
+});
+
 export async function updatePageSeo(seo: PageSeoRecord): Promise<void> {
   const db = await getDb();
   const now = new Date().toISOString();
@@ -490,6 +557,7 @@ export async function updatePageSeo(seo: PageSeoRecord): Promise<void> {
     [seo.path, seo.title, seo.description, seo.keywords, seo.ogImage, now]
   );
   persistDb(db);
+  bustCmsCache();
 }
 
 export async function checkRateLimit(ipAddress: string, maxRequests = 8, windowMs = 15 * 60 * 1000): Promise<boolean> {

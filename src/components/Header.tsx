@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight, Mail, Menu, Phone, X } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 import { BrandLogo } from "./BrandLogo";
+import { useEnquiryModal } from "./EnquiryModal";
 import styles from "./Header.module.css";
 
 interface Props {
@@ -70,11 +71,33 @@ const PAINTING_LINKS = [
 
 export function Header({ settings }: Props) {
   const pathname = usePathname();
+  const { openEnquiry } = useEnquiryModal();
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const megaRef = useRef<HTMLDivElement>(null);
+  const megaPinned = useRef(false);
+
+  const closeMega = () => {
+    setMegaOpen(false);
+    megaPinned.current = false;
+  };
+
+  const openMegaFromHover = () => {
+    setMegaOpen(true);
+  };
+
+  const handleMegaToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (megaOpen) {
+      closeMega();
+    } else {
+      megaPinned.current = true;
+      setMegaOpen(true);
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -84,34 +107,52 @@ export function Header({ settings }: Props) {
   }, []);
 
   useEffect(() => {
-    setMegaOpen(false);
+    closeMega();
     setMobileOpen(false);
   }, [pathname]);
 
   useEffect(() => {
+    if (!mobileOpen) return;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setMegaOpen(false);
+        closeMega();
         setMobileOpen(false);
       }
     };
-    const onClickOutside = (e: MouseEvent) => {
+    const onPointerDownOutside = (e: PointerEvent) => {
       if (megaRef.current && !megaRef.current.contains(e.target as Node)) {
-        setMegaOpen(false);
+        closeMega();
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    document.addEventListener("mousedown", onClickOutside);
+    document.addEventListener("pointerdown", onPointerDownOutside);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("mousedown", onClickOutside);
+      document.removeEventListener("pointerdown", onPointerDownOutside);
     };
   }, []);
+
+  useEffect(() => {
+    if (!megaOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [megaOpen]);
 
   const telHref = `tel:${settings.phone.replace(/[^+\d]/g, "")}`;
   const isServicesActive = pathname?.startsWith("/services");
 
   return (
+    <>
     <header className={`${styles.headerWrapper} ${scrolled ? styles.headerScrolled : ""}`}>
       {/* Top Information Bar */}
       <div className={styles.topBar}>
@@ -158,79 +199,110 @@ export function Header({ settings }: Props) {
               About Us
             </Link>
 
-            <div
-              ref={megaRef}
-              className={styles.megaWrapper}
-              onMouseEnter={() => setMegaOpen(true)}
-              onMouseLeave={() => setMegaOpen(false)}
-            >
-              <button
-                type="button"
-                className={`${styles.navLink} ${isServicesActive ? styles.navLinkActive : ""}`}
-                aria-expanded={megaOpen}
-                aria-haspopup="true"
-                onClick={() => setMegaOpen((prev) => !prev)}
+            <div ref={megaRef} className={styles.megaHost}>
+              <div
+                className={styles.megaWrapper}
+                onMouseEnter={openMegaFromHover}
+                onFocus={openMegaFromHover}
               >
-                <span>Our Services</span>
-                <ChevronDown
-                  size={15}
-                  aria-hidden="true"
-                  style={{
-                    transform: megaOpen ? "rotate(180deg)" : "rotate(0deg)",
-                    transition: "transform 0.2s ease",
-                  }}
-                />
-              </button>
+                <button
+                  type="button"
+                  className={`${styles.navLink} ${isServicesActive ? styles.navLinkActive : ""} ${
+                    megaOpen ? styles.navLinkMegaOpen : ""
+                  }`}
+                  aria-expanded={megaOpen}
+                  aria-haspopup="true"
+                  aria-controls="services-mega-menu"
+                  onClick={handleMegaToggle}
+                >
+                  <span>Our Services</span>
+                  <ChevronDown
+                    size={15}
+                    aria-hidden="true"
+                    style={{
+                      transform: megaOpen ? "rotate(180deg)" : "rotate(0deg)",
+                      transition: "transform 0.2s ease",
+                    }}
+                  />
+                </button>
+              </div>
 
               {megaOpen && (
-                <div className={styles.megaMenu} role="region" aria-label="Our Services Menu">
-                  <div className={styles.megaGrid}>
-                    <div>
-                      <div className={styles.megaColHeader}>
-                        <div>
-                          <span className={styles.megaDivisionTag}>Division 01</span>
-                          <div className={styles.megaDivisionTitle}>
-                            Integrated Facility Solutions
+                <div
+                  className={styles.megaDropLayer}
+                  role="presentation"
+                  onMouseLeave={() => {
+                    if (!megaPinned.current) closeMega();
+                  }}
+                  onClick={(e) => {
+                    if (e.target === e.currentTarget) closeMega();
+                  }}
+                >
+                  <div
+                    id="services-mega-menu"
+                    className={styles.megaMenu}
+                    role="region"
+                    aria-label="Our Services Menu"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className={styles.megaGrid}>
+                      <div>
+                        <div className={styles.megaColHeader}>
+                          <div>
+                            <span className={styles.megaDivisionTag}>Division 01</span>
+                            <div className={styles.megaDivisionTitle}>
+                              Integrated Facility Solutions
+                            </div>
                           </div>
                         </div>
+                        <ul className={styles.megaList}>
+                          {IFM_LINKS.map((item) => (
+                            <li key={item.href}>
+                              <Link
+                                href={item.href}
+                                className={styles.megaItemLink}
+                                prefetch
+                                onClick={closeMega}
+                              >
+                                <div>
+                                  <span className={styles.megaItemTitle}>{item.title}</span>
+                                  <span className={styles.megaItemDesc}>{item.desc}</span>
+                                </div>
+                                <ChevronRight size={16} className={styles.megaItemArrow} aria-hidden="true" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul className={styles.megaList}>
-                        {IFM_LINKS.map((item) => (
-                          <li key={item.href}>
-                            <Link href={item.href} className={styles.megaItemLink}>
-                              <div>
-                                <span className={styles.megaItemTitle}>{item.title}</span>
-                                <span className={styles.megaItemDesc}>{item.desc}</span>
-                              </div>
-                              <ChevronRight size={15} color="#008B98" aria-hidden="true" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
 
-                    <div>
-                      <div className={styles.megaColHeader}>
-                        <div>
-                          <span className={styles.megaDivisionTag}>Division 02</span>
-                          <div className={styles.megaDivisionTitle}>
-                            Painting, Coatings &amp; Décor
+                      <div>
+                        <div className={styles.megaColHeader}>
+                          <div>
+                            <span className={styles.megaDivisionTag}>Division 02</span>
+                            <div className={styles.megaDivisionTitle}>
+                              Painting, Coatings &amp; Décor
+                            </div>
                           </div>
                         </div>
+                        <ul className={styles.megaList}>
+                          {PAINTING_LINKS.map((item) => (
+                            <li key={item.href}>
+                              <Link
+                                href={item.href}
+                                className={styles.megaItemLink}
+                                prefetch
+                                onClick={closeMega}
+                              >
+                                <div>
+                                  <span className={styles.megaItemTitle}>{item.title}</span>
+                                  <span className={styles.megaItemDesc}>{item.desc}</span>
+                                </div>
+                                <ChevronRight size={16} className={styles.megaItemArrow} aria-hidden="true" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul className={styles.megaList}>
-                        {PAINTING_LINKS.map((item) => (
-                          <li key={item.href}>
-                            <Link href={item.href} className={styles.megaItemLink}>
-                              <div>
-                                <span className={styles.megaItemTitle}>{item.title}</span>
-                                <span className={styles.megaItemDesc}>{item.desc}</span>
-                              </div>
-                              <ChevronRight size={15} color="#008B98" aria-hidden="true" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
                     </div>
                   </div>
                 </div>
@@ -258,9 +330,13 @@ export function Header({ settings }: Props) {
           </nav>
 
           <div className={styles.navActions}>
-            <Link href="/contact-us#enquiry-form" className={`btn btn-primary ${styles.ctaBtn}`}>
+            <button
+              type="button"
+              className={`btn btn-primary btn-nav ${styles.ctaBtn}`}
+              onClick={() => openEnquiry()}
+            >
               Request a Consultation
-            </Link>
+            </button>
           </div>
 
           <button
@@ -282,17 +358,17 @@ export function Header({ settings }: Props) {
           <nav aria-label="Mobile Navigation">
             <ul className={styles.mobileNavList}>
               <li>
-                <Link href="/" className={styles.mobileNavLink}>
+                <Link href="/" className={styles.mobileNavLink} prefetch onClick={() => setMobileOpen(false)}>
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about-us" className={styles.mobileNavLink}>
+                <Link href="/about-us" className={styles.mobileNavLink} prefetch onClick={() => setMobileOpen(false)}>
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/leadership" className={styles.mobileNavLink}>
+                <Link href="/leadership" className={styles.mobileNavLink} prefetch onClick={() => setMobileOpen(false)}>
                   Leadership
                 </Link>
               </li>
@@ -316,13 +392,25 @@ export function Header({ settings }: Props) {
                   <div className={styles.mobileSubGroup}>
                     <div className={styles.mobileSubHeading}>Division 01 — Facility Solutions</div>
                     {IFM_LINKS.map((item) => (
-                      <Link key={item.href} href={item.href} className={styles.mobileSubLink}>
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={styles.mobileSubLink}
+                        prefetch
+                        onClick={() => setMobileOpen(false)}
+                      >
                         {item.title}
                       </Link>
                     ))}
                     <div className={styles.mobileSubHeading}>Division 02 — Painting &amp; Coatings</div>
                     {PAINTING_LINKS.map((item) => (
-                      <Link key={item.href} href={item.href} className={styles.mobileSubLink}>
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={styles.mobileSubLink}
+                        prefetch
+                        onClick={() => setMobileOpen(false)}
+                      >
                         {item.title}
                       </Link>
                     ))}
@@ -330,17 +418,17 @@ export function Header({ settings }: Props) {
                 )}
               </li>
               <li>
-                <Link href="/industries" className={styles.mobileNavLink}>
+                <Link href="/industries" className={styles.mobileNavLink} prefetch onClick={() => setMobileOpen(false)}>
                   Industries We Serve
                 </Link>
               </li>
               <li>
-                <Link href="/why-powerplay" className={styles.mobileNavLink}>
+                <Link href="/why-powerplay" className={styles.mobileNavLink} prefetch onClick={() => setMobileOpen(false)}>
                   Why POWERPLAY
                 </Link>
               </li>
               <li>
-                <Link href="/contact-us" className={styles.mobileNavLink}>
+                <Link href="/contact-us" className={styles.mobileNavLink} prefetch onClick={() => setMobileOpen(false)}>
                   Contact Us
                 </Link>
               </li>
@@ -348,9 +436,17 @@ export function Header({ settings }: Props) {
           </nav>
 
           <div className={styles.mobileContactBox}>
-            <Link href="/contact-us#enquiry-form" className="btn btn-primary" style={{ width: "100%" }}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ width: "100%" }}
+              onClick={() => {
+                setMobileOpen(false);
+                openEnquiry();
+              }}
+            >
               Request a Consultation
-            </Link>
+            </button>
             <a href={telHref} className="btn btn-outline-navy" style={{ width: "100%" }}>
               <Phone size={16} aria-hidden="true" />
               Call {settings.phone}
@@ -359,5 +455,7 @@ export function Header({ settings }: Props) {
         </div>
       )}
     </header>
+    <div className={styles.headerSpacer} aria-hidden="true" />
+    </>
   );
 }

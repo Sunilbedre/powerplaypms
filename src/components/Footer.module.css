@@ -2,9 +2,9 @@
   position: relative;
   overflow: hidden;
   background-color: var(--color-deep-navy);
-  color: #dfe6eb;
-  padding-top: 72px;
-  padding-bottom: 32px;
+  color: var(--color-footer-text);
+  padding-top: 64px;
+  padding-bottom: 24px;
   border-top: 3px solid var(--color-teal);
 }
 
@@ -27,10 +27,11 @@
 }
 
 .brandDesc {
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 400;
   line-height: 1.75;
-  color: #c8d3dd;
+  color: var(--color-footer-text);
   margin: 0 0 14px;
   max-width: 340px;
 }
@@ -63,11 +64,12 @@
 }
 
 .footerLink {
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 400;
   line-height: 1.75;
-  color: #c8d3dd;
-  transition: color 0.2s ease, transform 0.2s ease;
+  color: var(--color-footer-text);
+  transition: color 0.2s ease;
   display: inline-block;
 }
 
@@ -83,8 +85,8 @@
   flex-direction: column;
   gap: 12px;
   font-size: 14px;
-  line-height: 1.75;
-  color: #c8d3dd;
+  line-height: 1.8;
+  color: var(--color-footer-text);
 }
 
 .contactItem {
@@ -106,9 +108,10 @@
   flex-wrap: wrap;
   gap: 16px;
   padding-top: 24px;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.75;
-  color: #aebcc9;
+  color: var(--color-footer-text);
 }
 
 .legalLinks {
@@ -117,8 +120,16 @@
   gap: 14px;
 }
 
+.legalLinks a {
+  font-size: 14px;
+}
+
 .legalLinks a:hover {
   color: var(--color-white);
+}
+
+.mobileFooterCtas {
+  display: none;
 }
 
 @media (max-width: 1024px) {
@@ -129,14 +140,62 @@
 }
 
 @media (max-width: 640px) {
+  .mobileFooterCtas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 28px;
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .mobileFooterBtn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 54px;
+    padding: 8px 6px;
+    border-radius: var(--radius-md);
+    border: none;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .mobileFooterCall {
+    background: var(--color-white);
+    color: var(--color-deep-navy);
+  }
+
+  .mobileFooterWhatsapp {
+    background: var(--color-teal);
+    color: var(--color-white);
+  }
+
+  .mobileFooterEnquiry {
+    background: var(--color-orange);
+    color: var(--color-deep-navy);
+  }
+
   .footer {
     padding-top: 52px;
-    padding-bottom: 84px; /* clearance for mobile sticky CTA bar */
+    padding-bottom: 84px;
   }
+
   .footerGrid {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
+
   .footerBottom {
     flex-direction: column;
     align-items: flex-start;
