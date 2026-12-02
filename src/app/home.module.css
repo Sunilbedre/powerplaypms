@@ -1,13 +1,12 @@
-/* Hero Section */
 .hero {
   position: relative;
-  min-height: 670px;
+  min-height: 680px;
   display: flex;
   align-items: center;
   overflow: hidden;
   background-color: var(--color-deep-navy);
-  padding-top: 64px;
-  padding-bottom: 64px;
+  padding-top: 72px;
+  padding-bottom: 72px;
 }
 
 .heroDesktopImg {
@@ -26,10 +25,10 @@
   inset: 0;
   background: linear-gradient(
     95deg,
-    rgba(3, 32, 57, 0.94) 0%,
-    rgba(5, 39, 71, 0.86) 44%,
-    rgba(5, 39, 71, 0.42) 74%,
-    rgba(3, 32, 57, 0.16) 100%
+    rgba(6, 29, 48, 0.9) 0%,
+    rgba(9, 38, 62, 0.82) 42%,
+    rgba(9, 38, 62, 0.45) 72%,
+    rgba(6, 29, 48, 0.18) 100%
   );
   z-index: 1;
 }
@@ -37,14 +36,15 @@
 .heroContent {
   position: relative;
   z-index: 2;
-  max-width: 720px;
+  max-width: 660px;
 }
 
 .heroDesc {
-  color: #e2ecf2;
+  color: var(--color-on-dark-muted);
   margin-top: 20px;
-  margin-bottom: 30px;
-  max-width: 620px;
+  margin-bottom: 28px;
+  font-size: 18px;
+  line-height: 1.7;
 }
 
 .heroActions {
@@ -54,38 +54,41 @@
   margin-bottom: 28px;
 }
 
+.heroActions :global(.btn) {
+  min-height: 50px;
+}
+
 .heroSupportLine {
-  font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #cfe0ea;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-on-dark-body);
   padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
   display: inline-block;
 }
 
-/* Commitment Strip */
 .commitmentStrip {
   background-color: var(--color-white);
   border-bottom: 1px solid var(--color-border);
-  padding-top: 32px;
-  padding-bottom: 32px;
+  padding-top: 28px;
+  padding-bottom: 28px;
 }
 
 .commitmentItem {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 8px 4px;
+  gap: 12px;
+  padding: 6px 4px;
 }
 
 .commitmentIconBox {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-md);
   background-color: var(--color-light-teal);
-  border: 1px solid rgba(0, 139, 152, 0.22);
+  border: 1px solid rgba(0, 127, 133, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -93,11 +96,25 @@
   color: var(--color-navy);
 }
 
-/* About Section */
+.commitmentIconBox svg {
+  width: 30px;
+  height: 30px;
+}
+
+.commitmentTitle {
+  margin-bottom: 10px;
+}
+
+.commitmentDesc {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
 .aboutGrid {
   display: grid;
   grid-template-columns: 0.96fr 1.04fr;
-  gap: 56px;
+  gap: 48px;
   align-items: center;
 }
 
@@ -110,6 +127,12 @@
   aspect-ratio: 800 / 650;
 }
 
+.aboutCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .expBox {
   display: inline-flex;
   align-items: center;
@@ -118,12 +141,12 @@
   border-left: 4px solid var(--color-orange);
   padding: 16px 22px;
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  margin: 24px 0 28px;
+  margin: 20px 0 28px;
 }
 
 .expNum {
   font-family: var(--font-heading);
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 800;
   color: var(--color-navy);
   line-height: 1.1;
@@ -131,13 +154,17 @@
 }
 
 .expLabel {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-dark-text);
-  line-height: 1.4;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-body-text);
+  line-height: 1.45;
 }
 
-/* Division Cards */
+.sectionIntro {
+  max-width: 740px;
+  margin-bottom: 32px;
+}
+
 .divisionCard {
   display: flex;
   flex-direction: column;
@@ -146,11 +173,11 @@
 
 .divisionImage {
   position: relative;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
 }
 
 .divisionBody {
-  padding: var(--card-p);
+  padding: 28px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -160,7 +187,7 @@
   font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
   color: var(--color-teal);
   margin-bottom: 8px;
@@ -169,7 +196,7 @@
 .divisionList {
   list-style: none;
   padding: 0;
-  margin: 20px 0 28px;
+  margin: 20px 0 24px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px 16px;
@@ -179,12 +206,15 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  color: var(--color-dark-text);
+  color: var(--color-body-text);
 }
 
-/* Service & Industry Cards (Equal Height + Aligned CTAs) */
+.divisionBody :global(.btn) {
+  min-height: 46px;
+}
+
 .equalCard {
   display: flex;
   flex-direction: column;
@@ -193,69 +223,77 @@
 
 .cardImg32 {
   position: relative;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 10;
 }
 
 .equalCardBody {
-  padding: 26px 28px 28px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   flex: 1;
+  gap: 10px;
 }
 
 .equalCardFooter {
   margin-top: auto;
-  padding-top: 18px;
+  padding-top: 16px;
 }
 
 .exploreLink {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
   color: var(--color-teal);
   transition: color 0.2s ease, gap 0.2s ease;
 }
 
 .exploreLink:hover {
-  color: var(--color-navy);
+  color: var(--color-teal-hover);
   gap: 10px;
 }
 
-/* Why POWERPLAY feature blocks */
 .whyBlock {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--color-feature-card-bg);
+  border: 1px solid var(--color-feature-card-border);
   border-radius: var(--radius-lg);
-  padding: 28px;
-  transition: background-color 0.22s ease, border-color 0.22s ease;
+  padding: 24px;
+  height: 100%;
+  transition: border-color 0.22s ease, transform 0.22s ease;
 }
 
 .whyBlock:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(0, 139, 152, 0.7);
+  border-color: var(--color-teal);
+  transform: translateY(-2px);
 }
 
 .whyIconWrap {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-md);
-  background: rgba(0, 139, 152, 0.22);
+  background: rgba(0, 127, 133, 0.18);
   color: var(--color-orange);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
-/* 6-step Operating Methodology */
+.whyIconWrap svg {
+  width: 30px;
+  height: 30px;
+}
+
+.whyDesc {
+  color: var(--color-on-dark-body);
+}
+
 .methodGrid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 18px;
-  position: relative;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .methodStep {
@@ -263,22 +301,28 @@
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-teal);
   border-radius: var(--radius-md);
-  padding: 22px 18px;
+  padding: 22px;
   box-shadow: var(--shadow-xs);
   display: flex;
   flex-direction: column;
+  height: 100%;
+  min-height: 180px;
 }
 
 .methodStepNum {
   font-family: var(--font-heading);
-  font-size: 13px;
+  font-size: 26px;
   font-weight: 800;
-  color: var(--color-orange);
-  letter-spacing: 0.08em;
-  margin-bottom: 8px;
+  color: var(--color-teal);
+  line-height: 1.1;
+  margin-bottom: 10px;
 }
 
-/* Leadership Section */
+.methodDesc {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
 .leadershipGrid {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -286,9 +330,36 @@
   align-items: center;
 }
 
+.leaderName {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.leaderRole {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-teal);
+  margin-top: 4px;
+}
+
+.sectionHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.sectionHeaderIntro {
+  max-width: 700px;
+}
+
 @media (max-width: 1120px) {
   .methodGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -298,6 +369,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
+
   .hero {
     min-height: 580px;
   }
@@ -305,41 +377,49 @@
 
 @media (max-width: 640px) {
   .hero {
-    min-height: 540px;
+    min-height: 520px;
     padding-top: 48px;
     padding-bottom: 48px;
   }
+
   .heroDesktopImg {
     display: none;
   }
+
   .heroMobileImg {
     display: block;
   }
+
   .heroOverlay {
     background: linear-gradient(
       180deg,
-      rgba(3, 32, 57, 0.88) 0%,
-      rgba(5, 39, 71, 0.86) 65%,
-      rgba(3, 32, 57, 0.94) 100%
+      rgba(6, 29, 48, 0.88) 0%,
+      rgba(9, 38, 62, 0.86) 65%,
+      rgba(6, 29, 48, 0.92) 100%
     );
   }
+
   .divisionList {
     grid-template-columns: minmax(0, 1fr);
   }
+
   .methodGrid {
     grid-template-columns: minmax(0, 1fr);
-    padding-left: 20px;
+    padding-left: 18px;
     border-left: 2px solid var(--color-teal);
     gap: 16px;
   }
+
   .methodStep {
     position: relative;
+    min-height: 0;
   }
+
   .methodStep::before {
     content: "";
     position: absolute;
-    left: -27px;
-    top: 24px;
+    left: -25px;
+    top: 26px;
     width: 12px;
     height: 12px;
     border-radius: 50%;

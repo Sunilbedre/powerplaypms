@@ -6,7 +6,7 @@
   width: 52px;
   height: 52px;
   border-radius: 999px;
-  background-color: #128c7e;
+  background-color: var(--color-teal);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -64,18 +64,18 @@
   }
 
   .mobileStickyCall {
-    background: #052747;
-    color: #ffffff;
+    background: var(--color-navy);
+    color: var(--color-white);
   }
 
   .mobileStickyWhatsapp {
-    background: #128c7e;
-    color: #ffffff;
+    background: var(--color-teal);
+    color: var(--color-white);
   }
 
   .mobileStickyEnquire {
-    background: #ff9618;
-    color: #032039;
+    background: var(--color-orange);
+    color: var(--color-navy);
   }
 
   .mobileStickyBtn svg {

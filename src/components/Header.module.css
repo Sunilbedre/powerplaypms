@@ -16,13 +16,13 @@
 }
 
 .headerScrolled {
-  box-shadow: 0 6px 24px rgba(3, 32, 57, 0.09);
+  box-shadow: 0 6px 24px rgba(9, 38, 62, 0.09);
 }
 
-/* Top Information Bar */
 .topBar {
   background-color: var(--color-deep-navy);
   color: var(--color-white);
+  font-family: var(--font-body);
   font-size: 13px;
   line-height: 1.4;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -33,13 +33,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 38px;
-  padding-top: 6px;
-  padding-bottom: 6px;
+  min-height: 37px;
+  padding-top: 5px;
+  padding-bottom: 5px;
 }
 
 .topBarLeft {
-  color: #dfe6eb;
+  color: var(--color-footer-text);
   font-weight: 500;
   letter-spacing: 0.01em;
 }
@@ -64,11 +64,9 @@
   color: var(--color-orange);
 }
 
-/* Main Navigation */
 .navBar {
   background-color: var(--color-white);
   border-bottom: 1px solid var(--color-border);
-  transition: padding 0.25s ease;
 }
 
 .navInner {
@@ -77,27 +75,12 @@
   justify-content: space-between;
   gap: 24px;
   height: 80px;
-  transition: height 0.25s ease;
-}
-
-.headerScrolled .navInner {
-  height: 68px;
 }
 
 .logoLink {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-}
-
-.logoImg {
-  height: 52px;
-  width: auto;
-  transition: height 0.25s ease;
-}
-
-.headerScrolled .logoImg {
-  height: 44px;
 }
 
 .logoScale {
@@ -114,7 +97,7 @@
 .desktopNav {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 30px;
 }
 
 .navLink {
@@ -122,8 +105,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: var(--font-heading);
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.4;
   color: var(--color-navy);
@@ -159,11 +142,11 @@
 }
 
 .ctaBtn {
-  min-height: 44px !important;
-  padding: 0 20px !important;
+  min-height: var(--btn-height-nav) !important;
+  padding: 0 22px !important;
+  font-weight: 700 !important;
 }
 
-/* Mega Menu */
 .megaWrapper {
   position: relative;
 }
@@ -172,25 +155,22 @@
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  top: 118px;
-  width: min(920px, calc(100vw - 48px));
+  top: var(--site-header-offset, 118px);
+  width: min(1000px, calc(100vw - 40px));
+  max-width: calc(100vw - 24px);
   background: var(--color-white);
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-teal);
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  padding: 28px 32px;
+  box-shadow: var(--shadow-mega);
+  padding: 32px;
   z-index: 1050;
-}
-
-.headerScrolled .megaMenu {
-  top: 106px;
 }
 
 .megaGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 40px;
 }
 
 .megaColHeader {
@@ -204,20 +184,21 @@
 
 .megaDivisionTag {
   font-family: var(--font-heading);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 1.2px;
   color: var(--color-teal);
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .megaDivisionTitle {
   font-family: var(--font-heading);
-  font-size: 17px;
+  font-size: 21px;
   font-weight: 700;
   color: var(--color-navy);
+  line-height: 1.25;
 }
 
 .megaList {
@@ -226,7 +207,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .megaItemLink {
@@ -234,9 +215,9 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 14px 12px;
   border-radius: var(--radius-sm);
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease;
 }
 
 .megaItemLink:hover {
@@ -245,36 +226,22 @@
 
 .megaItemTitle {
   display: block;
-  font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 650;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
   color: var(--color-navy);
+  line-height: 1.35;
 }
 
 .megaItemDesc {
   display: block;
-  font-size: 12.5px;
+  font-size: 14px;
+  font-weight: 400;
   color: var(--color-secondary-text);
-  line-height: 1.45;
-  margin-top: 2px;
+  line-height: 1.6;
+  margin-top: 3px;
 }
 
-.megaAllLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--color-teal);
-}
-
-.megaAllLink:hover {
-  color: var(--color-navy);
-}
-
-/* Mobile Toggle & Drawer */
 .mobileMenuBtn {
   display: none;
   align-items: center;
@@ -329,9 +296,9 @@
   justify-content: space-between;
   width: 100%;
   padding: 12px 4px;
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--color-navy);
   border: none;
   border-bottom: 1px solid var(--color-off-white);
@@ -351,17 +318,17 @@
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 1.2px;
   color: var(--color-teal);
   margin: 10px 0 6px;
 }
 
 .mobileSubLink {
   display: block;
-  padding: 7px 0;
-  font-size: 14px;
+  padding: 8px 0;
+  font-size: 15px;
   font-weight: 500;
-  color: var(--color-dark-text);
+  color: var(--color-body-text);
 }
 
 .mobileContactBox {
@@ -375,7 +342,7 @@
 
 @media (max-width: 1120px) {
   .desktopNav {
-    gap: 16px;
+    gap: 22px;
   }
 }
 
@@ -406,12 +373,7 @@
   .navInner {
     height: 70px;
   }
-  .logoImg {
-    height: 40px;
-  }
-  .mobileDrawer {
-    top: 108px;
-  }
+  .mobileDrawer,
   .megaMenu {
     top: 108px;
   }

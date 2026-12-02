@@ -213,7 +213,7 @@ export function Header({ settings }: Props) {
                                 <span className={styles.megaItemTitle}>{item.title}</span>
                                 <span className={styles.megaItemDesc}>{item.desc}</span>
                               </div>
-                              <ChevronRight size={15} color="#008B98" aria-hidden="true" />
+                              <ChevronRight size={16} color="var(--color-teal)" aria-hidden="true" />
                             </Link>
                           </li>
                         ))}
@@ -237,7 +237,7 @@ export function Header({ settings }: Props) {
                                 <span className={styles.megaItemTitle}>{item.title}</span>
                                 <span className={styles.megaItemDesc}>{item.desc}</span>
                               </div>
-                              <ChevronRight size={15} color="#008B98" aria-hidden="true" />
+                              <ChevronRight size={16} color="var(--color-teal)" aria-hidden="true" />
                             </Link>
                           </li>
                         ))}
@@ -271,7 +271,7 @@ export function Header({ settings }: Props) {
           <div className={styles.navActions}>
             <button
               type="button"
-              className={`btn btn-primary ${styles.ctaBtn}`}
+              className={`btn btn-primary btn-nav ${styles.ctaBtn}`}
               onClick={() => openEnquiry()}
             >
               Request a Consultation

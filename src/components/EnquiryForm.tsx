@@ -137,7 +137,7 @@ export function EnquiryForm({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "14px" }}>
-          <CheckCircle2 size={28} color="#008B98" />
+          <CheckCircle2 size={28} color="var(--color-teal)" />
           <h3 className="h3-sub" style={{ color: "var(--color-navy)" }}>
             Enquiry Submitted Successfully
           </h3>
@@ -380,7 +380,7 @@ export function EnquiryForm({
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            style={{ marginTop: "4px", width: "16px", height: "16px", accentColor: "#008B98" }}
+            style={{ marginTop: "4px", width: "16px", height: "16px", accentColor: "var(--color-teal)" }}
             required
           />
           <span style={{ color: "var(--color-secondary-text)", lineHeight: 1.55 }}>
