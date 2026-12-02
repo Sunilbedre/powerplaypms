@@ -13,8 +13,8 @@ export function BuildingOutlineGraphic({
   variant = "light",
   position = "right",
 }: Props) {
-  const strokeMain = variant === "teal" ? "#008B98" : "#FFFFFF";
-  const strokeAccent = variant === "teal" ? "#FF9618" : "#EAF5F6";
+  const strokeMain = variant === "teal" ? "#007F85" : "#FFFFFF";
+  const strokeAccent = variant === "teal" ? "#FF9D18" : "#EAF5F5";
 
   const alignStyle: React.CSSProperties =
     position === "left"

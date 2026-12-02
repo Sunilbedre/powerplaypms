@@ -1,0 +1,89 @@
+.backToTop {
+  position: fixed;
+  right: 20px;
+  bottom: 28px;
+  z-index: 940;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-deep-navy);
+  color: var(--color-white);
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(3, 32, 57, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.85);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.35s ease,
+    background-color 0.2s ease;
+}
+
+.backToTopVisible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.backToTop:hover {
+  background: var(--color-teal);
+}
+
+.backToTop:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+.ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: conic-gradient(
+    var(--color-orange) calc(var(--scroll-progress, 0) * 360deg),
+  transparent 0
+  );
+  opacity: 0.85;
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  pointer-events: none;
+  animation: backToTopPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes backToTopPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .backToTop {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backToTop {
+    transition: opacity 0.15s ease, visibility 0.15s ease;
+    transform: none;
+  }
+
+  .backToTopVisible {
+    transform: none;
+  }
+
+  .ring {
+    animation: none;
+  }
+}

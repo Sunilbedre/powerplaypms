@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight, Mail, Menu, Phone, X } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 import { BrandLogo } from "./BrandLogo";
+import { useEnquiryModal } from "./EnquiryModal";
 import styles from "./Header.module.css";
 
 interface Props {
@@ -70,6 +71,7 @@ const PAINTING_LINKS = [
 
 export function Header({ settings }: Props) {
   const pathname = usePathname();
+  const { openEnquiry } = useEnquiryModal();
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -87,6 +89,14 @@ export function Header({ settings }: Props) {
     setMegaOpen(false);
     setMobileOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -112,6 +122,7 @@ export function Header({ settings }: Props) {
   const isServicesActive = pathname?.startsWith("/services");
 
   return (
+    <>
     <header className={`${styles.headerWrapper} ${scrolled ? styles.headerScrolled : ""}`}>
       {/* Top Information Bar */}
       <div className={styles.topBar}>
@@ -202,7 +213,7 @@ export function Header({ settings }: Props) {
                                 <span className={styles.megaItemTitle}>{item.title}</span>
                                 <span className={styles.megaItemDesc}>{item.desc}</span>
                               </div>
-                              <ChevronRight size={15} color="#008B98" aria-hidden="true" />
+                              <ChevronRight size={16} color="var(--color-teal)" aria-hidden="true" />
                             </Link>
                           </li>
                         ))}
@@ -226,7 +237,7 @@ export function Header({ settings }: Props) {
                                 <span className={styles.megaItemTitle}>{item.title}</span>
                                 <span className={styles.megaItemDesc}>{item.desc}</span>
                               </div>
-                              <ChevronRight size={15} color="#008B98" aria-hidden="true" />
+                              <ChevronRight size={16} color="var(--color-teal)" aria-hidden="true" />
                             </Link>
                           </li>
                         ))}
@@ -258,9 +269,13 @@ export function Header({ settings }: Props) {
           </nav>
 
           <div className={styles.navActions}>
-            <Link href="/contact-us#enquiry-form" className={`btn btn-primary ${styles.ctaBtn}`}>
+            <button
+              type="button"
+              className={`btn btn-primary btn-nav ${styles.ctaBtn}`}
+              onClick={() => openEnquiry()}
+            >
               Request a Consultation
-            </Link>
+            </button>
           </div>
 
           <button
@@ -348,9 +363,17 @@ export function Header({ settings }: Props) {
           </nav>
 
           <div className={styles.mobileContactBox}>
-            <Link href="/contact-us#enquiry-form" className="btn btn-primary" style={{ width: "100%" }}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ width: "100%" }}
+              onClick={() => {
+                setMobileOpen(false);
+                openEnquiry();
+              }}
+            >
               Request a Consultation
-            </Link>
+            </button>
             <a href={telHref} className="btn btn-outline-navy" style={{ width: "100%" }}>
               <Phone size={16} aria-hidden="true" />
               Call {settings.phone}
@@ -359,5 +382,7 @@ export function Header({ settings }: Props) {
         </div>
       )}
     </header>
+    <div className={styles.headerSpacer} aria-hidden="true" />
+    </>
   );
 }
