@@ -77,6 +77,27 @@ export function Header({ settings }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const megaRef = useRef<HTMLDivElement>(null);
+  const megaPinned = useRef(false);
+
+  const closeMega = () => {
+    setMegaOpen(false);
+    megaPinned.current = false;
+  };
+
+  const openMegaFromHover = () => {
+    setMegaOpen(true);
+  };
+
+  const handleMegaToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (megaOpen) {
+      closeMega();
+    } else {
+      megaPinned.current = true;
+      setMegaOpen(true);
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -86,7 +107,7 @@ export function Header({ settings }: Props) {
   }, []);
 
   useEffect(() => {
-    setMegaOpen(false);
+    closeMega();
     setMobileOpen(false);
   }, [pathname]);
 
@@ -101,22 +122,31 @@ export function Header({ settings }: Props) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setMegaOpen(false);
+        closeMega();
         setMobileOpen(false);
       }
     };
-    const onClickOutside = (e: MouseEvent) => {
+    const onPointerDownOutside = (e: PointerEvent) => {
       if (megaRef.current && !megaRef.current.contains(e.target as Node)) {
-        setMegaOpen(false);
+        closeMega();
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    document.addEventListener("mousedown", onClickOutside);
+    document.addEventListener("pointerdown", onPointerDownOutside);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("mousedown", onClickOutside);
+      document.removeEventListener("pointerdown", onPointerDownOutside);
     };
   }, []);
+
+  useEffect(() => {
+    if (!megaOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [megaOpen]);
 
   const telHref = `tel:${settings.phone.replace(/[^+\d]/g, "")}`;
   const isServicesActive = pathname?.startsWith("/services");
@@ -169,79 +199,110 @@ export function Header({ settings }: Props) {
               About Us
             </Link>
 
-            <div
-              ref={megaRef}
-              className={styles.megaWrapper}
-              onMouseEnter={() => setMegaOpen(true)}
-              onMouseLeave={() => setMegaOpen(false)}
-            >
-              <button
-                type="button"
-                className={`${styles.navLink} ${isServicesActive ? styles.navLinkActive : ""}`}
-                aria-expanded={megaOpen}
-                aria-haspopup="true"
-                onClick={() => setMegaOpen((prev) => !prev)}
+            <div ref={megaRef} className={styles.megaHost}>
+              <div
+                className={styles.megaWrapper}
+                onMouseEnter={openMegaFromHover}
+                onFocus={openMegaFromHover}
               >
-                <span>Our Services</span>
-                <ChevronDown
-                  size={15}
-                  aria-hidden="true"
-                  style={{
-                    transform: megaOpen ? "rotate(180deg)" : "rotate(0deg)",
-                    transition: "transform 0.2s ease",
-                  }}
-                />
-              </button>
+                <button
+                  type="button"
+                  className={`${styles.navLink} ${isServicesActive ? styles.navLinkActive : ""} ${
+                    megaOpen ? styles.navLinkMegaOpen : ""
+                  }`}
+                  aria-expanded={megaOpen}
+                  aria-haspopup="true"
+                  aria-controls="services-mega-menu"
+                  onClick={handleMegaToggle}
+                >
+                  <span>Our Services</span>
+                  <ChevronDown
+                    size={15}
+                    aria-hidden="true"
+                    style={{
+                      transform: megaOpen ? "rotate(180deg)" : "rotate(0deg)",
+                      transition: "transform 0.2s ease",
+                    }}
+                  />
+                </button>
+              </div>
 
               {megaOpen && (
-                <div className={styles.megaMenu} role="region" aria-label="Our Services Menu">
-                  <div className={styles.megaGrid}>
-                    <div>
-                      <div className={styles.megaColHeader}>
-                        <div>
-                          <span className={styles.megaDivisionTag}>Division 01</span>
-                          <div className={styles.megaDivisionTitle}>
-                            Integrated Facility Solutions
+                <div
+                  className={styles.megaDropLayer}
+                  role="presentation"
+                  onMouseLeave={() => {
+                    if (!megaPinned.current) closeMega();
+                  }}
+                  onClick={(e) => {
+                    if (e.target === e.currentTarget) closeMega();
+                  }}
+                >
+                  <div
+                    id="services-mega-menu"
+                    className={styles.megaMenu}
+                    role="region"
+                    aria-label="Our Services Menu"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className={styles.megaGrid}>
+                      <div>
+                        <div className={styles.megaColHeader}>
+                          <div>
+                            <span className={styles.megaDivisionTag}>Division 01</span>
+                            <div className={styles.megaDivisionTitle}>
+                              Integrated Facility Solutions
+                            </div>
                           </div>
                         </div>
+                        <ul className={styles.megaList}>
+                          {IFM_LINKS.map((item) => (
+                            <li key={item.href}>
+                              <Link
+                                href={item.href}
+                                className={styles.megaItemLink}
+                                prefetch
+                                onClick={closeMega}
+                              >
+                                <div>
+                                  <span className={styles.megaItemTitle}>{item.title}</span>
+                                  <span className={styles.megaItemDesc}>{item.desc}</span>
+                                </div>
+                                <ChevronRight size={16} className={styles.megaItemArrow} aria-hidden="true" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul className={styles.megaList}>
-                        {IFM_LINKS.map((item) => (
-                          <li key={item.href}>
-                            <Link href={item.href} className={styles.megaItemLink}>
-                              <div>
-                                <span className={styles.megaItemTitle}>{item.title}</span>
-                                <span className={styles.megaItemDesc}>{item.desc}</span>
-                              </div>
-                              <ChevronRight size={16} color="var(--color-teal)" aria-hidden="true" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
 
-                    <div>
-                      <div className={styles.megaColHeader}>
-                        <div>
-                          <span className={styles.megaDivisionTag}>Division 02</span>
-                          <div className={styles.megaDivisionTitle}>
-                            Painting, Coatings &amp; Décor
+                      <div>
+                        <div className={styles.megaColHeader}>
+                          <div>
+                            <span className={styles.megaDivisionTag}>Division 02</span>
+                            <div className={styles.megaDivisionTitle}>
+                              Painting, Coatings &amp; Décor
+                            </div>
                           </div>
                         </div>
+                        <ul className={styles.megaList}>
+                          {PAINTING_LINKS.map((item) => (
+                            <li key={item.href}>
+                              <Link
+                                href={item.href}
+                                className={styles.megaItemLink}
+                                prefetch
+                                onClick={closeMega}
+                              >
+                                <div>
+                                  <span className={styles.megaItemTitle}>{item.title}</span>
+                                  <span className={styles.megaItemDesc}>{item.desc}</span>
+                                </div>
+                                <ChevronRight size={16} className={styles.megaItemArrow} aria-hidden="true" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul className={styles.megaList}>
-                        {PAINTING_LINKS.map((item) => (
-                          <li key={item.href}>
-                            <Link href={item.href} className={styles.megaItemLink}>
-                              <div>
-                                <span className={styles.megaItemTitle}>{item.title}</span>
-                                <span className={styles.megaItemDesc}>{item.desc}</span>
-                              </div>
-                              <ChevronRight size={16} color="var(--color-teal)" aria-hidden="true" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
                     </div>
                   </div>
                 </div>
