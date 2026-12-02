@@ -41,6 +41,15 @@
 
   /* Transitions */
   --ease-corporate: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Fixed site header (top bar + nav) — keeps layout from hiding under header */
+  --site-header-offset: 118px;
+}
+
+@media (max-width: 680px) {
+  :root {
+    --site-header-offset: 108px;
+  }
 }
 
 @media (max-width: 1024px) {

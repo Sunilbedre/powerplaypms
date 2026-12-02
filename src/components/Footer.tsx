@@ -4,6 +4,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 import { BuildingOutlineGraphic } from "./BuildingOutlineGraphic";
 import { BrandLogo } from "./BrandLogo";
+import { FooterMobileCtas } from "./FooterMobileCtas";
 import styles from "./Footer.module.css";
 
 interface Props {
@@ -126,6 +127,8 @@ export function Footer({ settings }: Props) {
             </ul>
           </div>
         </div>
+
+        <FooterMobileCtas settings={settings} />
 
         <div className={styles.footerBottom}>
           <div>

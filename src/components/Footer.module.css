@@ -128,7 +128,61 @@
   }
 }
 
+.mobileFooterCtas {
+  display: none;
+}
+
 @media (max-width: 640px) {
+  .mobileFooterCtas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 28px;
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .mobileFooterBtn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 54px;
+    padding: 8px 6px;
+    border-radius: var(--radius-md);
+    border: none;
+    font-family: var(--font-heading);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mobileFooterCall {
+    background: var(--color-white);
+    color: var(--color-deep-navy);
+  }
+
+  .mobileFooterWhatsapp {
+    background: #128c7e;
+    color: #ffffff;
+  }
+
+  .mobileFooterEnquiry {
+    background: var(--color-orange);
+    color: var(--color-deep-navy);
+  }
+
+  .mobileFooterBtn:active {
+    transform: scale(0.98);
+  }
+
   .footer {
     padding-top: 52px;
     padding-bottom: 84px; /* clearance for mobile sticky CTA bar */
